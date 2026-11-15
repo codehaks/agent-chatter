@@ -18,13 +18,15 @@
     Claude Code's config folder. Default: ~/.claude
 
 .PARAMETER Character
-    Profile to start with. Default: default (or the one already chosen).
+    Profile to start with, 'random' for a different character each time, or 'off'.
+    Default: default (or the one already chosen).
 
 .PARAMETER Lang
     en, fa or mix. Default: en (or the one already chosen).
 
 .PARAMETER Player
-    Audio player to use instead of auto-detection: a path, a command name, or 'wmp'.
+    Audio player to use instead of auto-detection: a path, a command name, 'builtin'
+    (Windows) or 'none'.
 
 .EXAMPLE
     ./install.ps1 -WhatIf
@@ -49,8 +51,8 @@ $settingsPath = Join-Path $ClaudeHome 'settings.json'
 $marker = 'agent-chatter'
 
 $available = @(Get-ChildItem -LiteralPath (Join-Path $repo 'sounds') -Directory | Select-Object -ExpandProperty Name)
-if ($Character -and $Character -notin $available + 'off') {
-    throw "Unknown profile '$Character'. Available: $($available -join ', ')"
+if ($Character -and $Character -notin ($available + @('random', 'off'))) {
+    throw "Unknown profile '$Character'. Available: $($available -join ', '), random, off"
 }
 if (-not (Test-Path -LiteralPath $ClaudeHome)) {
     throw "Claude Code folder not found: $ClaudeHome (pass -ClaudeHome)"
@@ -72,7 +74,10 @@ if (Test-Path -LiteralPath $configPath) {
     $saved = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
     foreach ($p in $saved.PSObject.Properties) { $config[$p.Name] = $p.Value }
 }
-if ($Character) { $config.profile = $Character }
+if ($Character) {
+    $config.profile = $Character
+    if ($config.Contains('pool')) { $config.Remove('pool') }  # random from the whole cast; narrow it with /chatter random <profiles>
+}
 if ($Lang) { $config.lang = $Lang }
 if ($PSBoundParameters.ContainsKey('Player')) { $config.player = $Player }
 if ($PSCmdlet.ShouldProcess($configPath, "Write config (profile=$($config.profile), lang=$($config.lang))")) {

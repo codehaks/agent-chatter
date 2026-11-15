@@ -104,6 +104,29 @@ try {
     $config = Get-Content (Join-Path $home2 'agent-chatter/config.json') -Raw | ConvertFrom-Json
     Assert-True ($config.profile -eq 'goal-machine' -and $config.lang -eq 'fa') 'switches profile and language'
 
+    Write-Output 'random'
+    $playScript = Join-Path $home2 'agent-chatter/play.ps1'
+    function Get-PickedCharacter([string]$State) { Split-Path -Leaf (Split-Path -Parent (& $playScript -State $State -DryRun)) }
+    & $chatter random en | Out-Null
+    $config = Get-Content (Join-Path $home2 'agent-chatter/config.json') -Raw | ConvertFrom-Json
+    Assert-True ($config.profile -eq 'random' -and @($config.pool).Count -eq 0 -and $config.lang -eq 'en') 'random from the whole cast'
+    $picked = @(1..40 | ForEach-Object { Get-PickedCharacter done } | Sort-Object -Unique)
+    Assert-True ($picked.Count -ge 3) "picks different characters ($($picked.Count) of 9 in 40 tries)"
+    $clipNames = @(1..20 | ForEach-Object { Split-Path -Leaf (& $playScript -State permission -DryRun) })
+    Assert-True (@($clipNames | Where-Object { $_ -notlike 'permission-en-*' }).Count -eq 0) 'keeps the moment and the language'
+    & $chatter random khaleh-jan goal-machine fa | Out-Null
+    $config = Get-Content (Join-Path $home2 'agent-chatter/config.json') -Raw | ConvertFrom-Json
+    Assert-True (($config.pool -join ',') -eq 'khaleh-jan,goal-machine' -and $config.lang -eq 'fa') 'random from a chosen pool, with language'
+    $picked = @(1..40 | ForEach-Object { Get-PickedCharacter done } | Sort-Object -Unique)
+    Assert-True (($picked -join ',') -eq 'goal-machine,khaleh-jan') "picks only from the pool ($($picked -join ', '))"
+    $list = (& $chatter) -join "`n"
+    Assert-True ($list -match 'random from khaleh-jan, goal-machine' -and $list -match '\* khaleh-jan' -and $list -notmatch '\* master-oom') 'list shows the pool'
+    & $chatter random nobody | Out-Null
+    Assert-True ($LASTEXITCODE -eq 1) 'rejects an unknown profile in the pool'
+    & $chatter goal-machine | Out-Null
+    $config = Get-Content (Join-Path $home2 'agent-chatter/config.json') -Raw | ConvertFrom-Json
+    Assert-True ($config.profile -eq 'goal-machine' -and -not $config.PSObject.Properties['pool']) 'switching back clears the pool'
+
     Write-Output 'play.ps1'
     $timer = [Diagnostics.Stopwatch]::StartNew()
     & (Join-Path $home2 'agent-chatter/play.ps1') -State permission

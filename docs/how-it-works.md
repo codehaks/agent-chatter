@@ -17,9 +17,12 @@
 2. It runs the hook command `pwsh -NoProfile -File ~/.claude/agent-chatter/play.ps1 -State done`.
    The hook is `async`, so Claude Code does not wait for it.
 3. `play.ps1` reads `config.json`. If the profile is `off`, it stops here.
-4. It lists `sounds/<profile>/done-<lang>-*.mp3` (or `done-*.mp3` for `mix`) and picks one at random.
-5. If an earlier clip is still playing, it stops it, so sounds never pile up.
-6. It starts the player hidden and in the background, saves its process id, and exits.
+4. If the profile is `random`, it first picks a character at random: from `pool` in `config.json`,
+   or from the whole cast when the pool is empty.
+5. It lists `sounds/<profile>/done-<lang>-*.mp3` (or `done-*.mp3` for `mix`) and picks one at random.
+   `play.ps1 -State done -DryRun` prints the clip it would play, without playing it.
+6. If an earlier clip is still playing, it stops it, so sounds never pile up.
+7. It starts the player hidden and in the background, saves its process id, and exits.
 
 The permission prompt works the same way, through the `Notification` event with the
 `permission_prompt` matcher and `-State permission`.

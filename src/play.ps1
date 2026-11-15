@@ -6,16 +6,21 @@
 .DESCRIPTION
     Called by the Claude Code hooks that install.ps1 adds. Reads the active profile and
     language from config.json next to this script, picks a random matching clip from
-    sounds/, and plays it in the background. Returns at once. A new clip stops the one
+    sounds/, and plays it in the background. Profile 'random' picks a character each time,
+    from config.pool or, when the pool is empty, from the whole cast. Returns at once. A new clip stops the one
     still playing. Any failure is swallowed: a sound must never break Claude Code.
 
 .PARAMETER State
     done        Claude finished its turn.
     permission  Claude is waiting for approval.
+
+.PARAMETER DryRun
+    Print the clip it would play and play nothing.
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidateSet('done', 'permission')][string]$State
+    [Parameter(Mandatory)][ValidateSet('done', 'permission')][string]$State,
+    [switch]$DryRun
 )
 
 Set-StrictMode -Version Latest
@@ -60,11 +65,21 @@ try {
     }
     if ($config.profile -eq 'off') { exit 0 }
 
-    $folder = Join-Path (Join-Path $here 'sounds') $config.profile
+    $sounds = Join-Path $here 'sounds'
     $pattern = if ($config.lang -in 'en', 'fa') { "$State-$($config.lang)-*.mp3" } else { "$State-*.mp3" }
-    $clips = @(Get-ChildItem -LiteralPath $folder -Filter $pattern -File -ErrorAction SilentlyContinue)
+    $character = $config.profile
+    if ($character -eq 'random') {
+        # A different character each time: from the pool, or from the whole cast when the pool is empty.
+        $pool = @(if ($config.PSObject.Properties['pool']) { $config.pool })
+        if ($pool.Count -eq 0) { $pool = @(Get-ChildItem -LiteralPath $sounds -Directory | Select-Object -ExpandProperty Name) }
+        $pool = @($pool | Where-Object { Get-ChildItem -LiteralPath (Join-Path $sounds $_) -Filter $pattern -File -ErrorAction SilentlyContinue | Select-Object -First 1 })
+        if ($pool.Count -eq 0) { exit 0 }
+        $character = $pool | Get-Random
+    }
+    $clips = @(Get-ChildItem -LiteralPath (Join-Path $sounds $character) -Filter $pattern -File -ErrorAction SilentlyContinue)
     if ($clips.Count -eq 0) { exit 0 }
     $clip = ($clips | Get-Random).FullName
+    if ($DryRun) { Write-Output $clip; exit 0 }
 
     if (Test-Path -LiteralPath $pidPath) {
         $previous = Get-Process -Id ([int](Get-Content -LiteralPath $pidPath -Raw)) -ErrorAction SilentlyContinue

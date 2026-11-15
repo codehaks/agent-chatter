@@ -5,6 +5,16 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Random mode: `/chatter random` picks a different character for each sound, from the whole cast or
+  from the ones you name (`/chatter random khaleh-jan goal-machine`). The moment and language stay right.
+- `play.ps1 -DryRun` prints the clip it would play.
+
+### Changed
+
+- New installs default to English instead of mixing languages.
+
 ### Roadmap
 
 - More moments: a subagent finished (`SubagentStop`), Claude has been idle (`idle_prompt`).

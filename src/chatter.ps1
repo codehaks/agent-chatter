@@ -10,6 +10,10 @@
 .EXAMPLE
     chatter.ps1 khaleh-jan fa        # switch profile and language (en, fa or mix)
 .EXAMPLE
+    chatter.ps1 random               # a different character each time, from the whole cast
+.EXAMPLE
+    chatter.ps1 random khaleh-jan goal-machine fa   # ...only from these, in Farsi
+.EXAMPLE
     chatter.ps1 preview              # play both states of the active profile
 .EXAMPLE
     chatter.ps1 off                  # silence
@@ -17,7 +21,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Position = 0)][string]$Name,
-    [Parameter(Position = 1)][string]$Lang
+    [Parameter(Position = 1, ValueFromRemainingArguments)][string[]]$Rest
 )
 
 Set-StrictMode -Version Latest
@@ -51,44 +55,65 @@ function Get-ProfileLabel([string]$Id) {
     return ''
 }
 
+$pool = @(if ($config.Contains('pool')) { $config.pool })
+function Get-ActiveLabel {
+    if ($config.profile -ne 'random') { return "$($config.profile) ($($config.lang))" }
+    $who = if ($pool.Count) { $pool -join ', ' } else { 'the whole cast' }
+    return "random from $who ($($config.lang))"
+}
+
 if (-not $Name) {
-    "Active: $($config.profile) ($($config.lang))"
+    "Active: $(Get-ActiveLabel)"
     ''
     $width = ($profiles | Measure-Object -Property Length -Maximum).Maximum
     foreach ($p in $profiles) {
-        $marker = if ($p -eq $config.profile) { '*' } else { ' ' }
+        $active = $p -eq $config.profile -or ($config.profile -eq 'random' -and ($pool.Count -eq 0 -or $p -in $pool))
+        $marker = if ($active) { '*' } else { ' ' }
         "{0} {1}  {2}" -f $marker, $p.PadRight($width), (Get-ProfileLabel $p)
     }
     ''
-    'Switch: /chatter <profile> [en|fa|mix]   Hear it: /chatter preview   Silence: /chatter off'
+    'Switch: /chatter <profile> [en|fa|mix]   Shuffle: /chatter random [profiles...]   Hear it: /chatter preview   Silence: /chatter off'
     exit 0
 }
 
 $Name = $Name.ToLowerInvariant()
+$words = @($Rest | Where-Object { $_ } | ForEach-Object { $_.ToLowerInvariant() })
 
 if ($Name -eq 'preview') {
     if ($config.profile -eq 'off') { 'Sounds are off. Pick a profile first.'; exit 0 }
-    "Previewing $($config.profile) ($($config.lang)): done, then permission"
+    "Previewing $(Get-ActiveLabel): done, then permission"
     & $play -State done
     Start-Sleep -Seconds 4
     & $play -State permission
     exit 0
 }
 
-if ($Name -ne 'off' -and $Name -notin $profiles) {
-    "Unknown profile '$Name'. Choose one of: $($profiles -join ', '), off"
+if ($Name -ne 'off' -and $Name -ne 'random' -and $Name -notin $profiles) {
+    "Unknown profile '$Name'. Choose one of: $($profiles -join ', '), random, off"
     exit 1
 }
-if ($Lang) {
-    $Lang = $Lang.ToLowerInvariant()
-    if ($Lang -notin 'en', 'fa', 'mix') { "Unknown language '$Lang'. Choose en, fa or mix."; exit 1 }
-    $config.lang = $Lang
+
+# After the profile: an optional language and, for random, the characters to pick from.
+$newLang = $null
+$newPool = [Collections.Generic.List[string]]::new()
+foreach ($word in $words) {
+    if ($word -in 'en', 'fa', 'mix') { $newLang = $word }
+    elseif ($Name -eq 'random' -and $word -in $profiles) { if ($word -notin $newPool) { $newPool.Add($word) } }
+    elseif ($Name -eq 'random') { "Unknown profile '$word'. Choose from: $($profiles -join ', ')"; exit 1 }
+    else { "Unknown language '$word'. Choose en, fa or mix."; exit 1 }
 }
+if ($newLang) { $config.lang = $newLang }
 $config.profile = $Name
+if ($Name -eq 'random') { $config.pool = @($newPool); $pool = @($newPool) }
+elseif ($config.Contains('pool')) { $config.Remove('pool') }
 $config | ConvertTo-Json | Set-Content -LiteralPath $configPath -Encoding utf8
 
 if ($Name -eq 'off') {
     'Agent Chatter is off.'
+}
+elseif ($Name -eq 'random') {
+    "Agent Chatter: $(Get-ActiveLabel)"
+    & $play -State done
 }
 else {
     "Agent Chatter: $(Get-ProfileLabel $Name) ($($config.lang))"

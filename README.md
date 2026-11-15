@@ -107,10 +107,16 @@ Inside Claude Code:
 | `/chatter` | Lists the cast and marks the active character |
 | `/chatter master-oom` | Switches character, keeps the language |
 | `/chatter khaleh-jan fa` | Switches character and language: `en`, `fa` or `mix` |
+| `/chatter random` | A different character each time, from the whole cast |
+| `/chatter random master-oom unit-b33p` | A different character each time, only from the ones you name (add `en`, `fa` or `mix` anywhere) |
 | `/chatter preview` | Plays both moments of the active character |
 | `/chatter off` | Silence |
 
 The change takes effect on the next sound. No restart needed.
+
+In random mode the moment is always right ("done" or "needs approval") and only the character changes.
+One catch: you lose the "I know which moment it is from the voice" cue, because each character has its
+own pair of voices. Pick two or three characters you know well to keep it.
 
 Outside Claude Code, the same script works from any terminal:
 
