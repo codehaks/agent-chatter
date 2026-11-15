@@ -28,7 +28,7 @@ $configPath = Join-Path $here 'config.json'
 $soundsPath = Join-Path $here 'sounds'
 $play = Join-Path $here 'play.ps1'
 
-$config = [ordered]@{ profile = 'default'; lang = 'mix'; player = '' }
+$config = [ordered]@{ profile = 'default'; lang = 'en'; player = '' }
 if (Test-Path -LiteralPath $configPath) {
     $saved = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
     foreach ($p in $saved.PSObject.Properties) { $config[$p.Name] = $p.Value }

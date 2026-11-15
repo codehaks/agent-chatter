@@ -58,6 +58,13 @@ try {
     Assert-True (-not (Test-Path (Join-Path $home2 'agent-chatter'))) 'WhatIf copies nothing'
     Assert-True ((ConvertTo-Canonical (Get-Content $settingsPath -Raw | ConvertFrom-Json)) -eq (ConvertTo-Canonical $original)) 'WhatIf leaves settings.json unchanged'
 
+    Write-Output 'install with no options (defaults)'
+    $fresh = Join-Path $home2 'fresh-home'
+    New-Item -ItemType Directory -Path $fresh | Out-Null
+    & (Join-Path $repo 'install.ps1') -ClaudeHome $fresh | Out-Null
+    $freshConfig = Get-Content (Join-Path $fresh 'agent-chatter/config.json') -Raw | ConvertFrom-Json
+    Assert-True ($freshConfig.profile -eq 'default' -and $freshConfig.lang -eq 'en') 'fresh install defaults to Default, English'
+
     Write-Output 'install'
     & (Join-Path $repo 'install.ps1') -ClaudeHome $home2 -Character master-oom -Lang en -Player ($SkipAudio ? 'none' : '') | Out-Null
     $after = Get-Content -LiteralPath $settingsPath -Raw | ConvertFrom-Json

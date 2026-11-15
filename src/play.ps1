@@ -54,7 +54,7 @@ try {
     $configPath = Join-Path $here 'config.json'
     $pidPath = Join-Path $here '.last-player.pid'
 
-    $config = [pscustomobject]@{ profile = 'default'; lang = 'mix'; player = '' }
+    $config = [pscustomobject]@{ profile = 'default'; lang = 'en'; player = '' }
     if (Test-Path -LiteralPath $configPath) {
         $config = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
     }

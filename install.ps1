@@ -21,7 +21,7 @@
     Profile to start with. Default: default (or the one already chosen).
 
 .PARAMETER Lang
-    en, fa or mix. Default: mix (or the one already chosen).
+    en, fa or mix. Default: en (or the one already chosen).
 
 .PARAMETER Player
     Audio player to use instead of auto-detection: a path, a command name, or 'wmp'.
@@ -67,7 +67,7 @@ if ($PSCmdlet.ShouldProcess($target, 'Copy scripts and sounds')) {
 
 # 2. Config: keep the user's choice, change only what was asked
 $configPath = Join-Path $target 'config.json'
-$config = [ordered]@{ profile = 'default'; lang = 'mix'; player = '' }
+$config = [ordered]@{ profile = 'default'; lang = 'en'; player = '' }
 if (Test-Path -LiteralPath $configPath) {
     $saved = Get-Content -LiteralPath $configPath -Raw -Encoding utf8 | ConvertFrom-Json
     foreach ($p in $saved.PSObject.Properties) { $config[$p.Name] = $p.Value }
