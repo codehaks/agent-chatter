@@ -1,0 +1,2 @@
+# Only needed to record new clips (tools/generate.py). Playing clips needs no Python.
+PyYAML>=6.0

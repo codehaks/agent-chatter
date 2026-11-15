@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Chatter</title>
+<meta name="description" content="Meet the cast: voiced characters that speak up when Claude Code finishes or needs you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b4fd8'/%3E%3Cpath d='M8 11h16v9H14l-4 4v-4H8z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1da;
+    --done: #2f7d5b; --done-soft: #e3f1ea; --perm: #b4532a; --perm-soft: #f8e7de;
+    --accent: #3b4fd8; --accent-soft: #e6e9fc; --playing: #fff4c2; --star: #d9a400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9a9aa2; --line: #34343a;
+      --done: #5cc497; --done-soft: #1f3a2e; --perm: #f08a5d; --perm-soft: #42281c;
+      --accent: #8d9bff; --accent-soft: #262b4d; --playing: #4a4220; --star: #f2c94c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9a9aa2; --line: #34343a;
+    --done: #5cc497; --done-soft: #1f3a2e; --perm: #f08a5d; --perm-soft: #42281c;
+    --accent: #8d9bff; --accent-soft: #262b4d; --playing: #4a4220; --star: #f2c94c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 "Segoe UI", Tahoma, system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { margin-bottom: 24px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; max-width: 720px; }
+  .sub a { color: var(--accent); }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card);
+           color: var(--ink); border-radius: 8px; padding: 6px 12px; }
+  button:hover { border-color: var(--muted); }
+  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .tab { text-align: left; padding: 10px 12px; border-radius: 10px; }
+  .tab strong { display: block; font-size: 16px; }
+  .tab span { color: var(--muted); font-size: 13px; }
+  .tab[aria-selected="true"] { border: 2px solid var(--accent); background: var(--accent-soft); padding: 9px 11px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: none; border-radius: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  button.stop { border-color: var(--perm); color: var(--perm); }
+  .cmd { margin-left: auto; font: 13px Consolas, "Cascadia Mono", monospace; color: var(--muted);
+         background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+  .head h2 { margin: 0; font-size: 19px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .done .tag { background: var(--done-soft); color: var(--done); }
+  .permission .tag { background: var(--perm-soft); color: var(--perm); }
+  .head .meta { color: var(--muted); font-size: 13px; }
+  .head .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .grid { display: grid; grid-template-columns: 36px repeat(var(--langs), 1fr); gap: 6px 12px; }
+  .colhead { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+  .num { color: var(--muted); align-self: center; text-align: center; font-variant-numeric: tabular-nums; }
+  .clip { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .clip.playing { background: var(--playing); }
+  .clip .play { width: 34px; height: 34px; padding: 0; border-radius: 50%; flex: none; font-size: 13px; }
+  .done .clip .play { color: var(--done); }
+  .permission .clip .play { color: var(--perm); }
+  .clip .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .clip .rtl { direction: rtl; text-align: right; font-size: 17px; }
+  .clip .dur { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+  .clip .star { border: none; background: none; padding: 2px 4px; font-size: 18px; color: var(--line); flex: none; }
+  .clip .star.on { color: var(--star); }
+  footer { color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .num, .colhead { display: none; }
+    .head .actions, .cmd { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Agent Chatter</h1>
+    <p class="sub">Your coding agents finally say something. Pick a character, press play, and hear what
+      Claude Code will say when it finishes a task or needs your approval.
+      <a href="https://github.com/codehaks/agent-chatter">Install it from GitHub</a>.</p>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="toolbar">
+    <button data-act="hook" data-state="done">Simulate "done"</button>
+    <button data-act="hook" data-state="permission">Simulate "needs approval"</button>
+    <span class="seg" id="lang"></span>
+    <button data-act="starred">Play starred</button>
+    <button class="stop" data-act="stop">Stop</button>
+    <code class="cmd" id="cmd" title="Type this in Claude Code"></code>
+  </div>
+
+  <div id="sections"></div>
+
+  <footer>Voices generated with Google Gemini TTS. Clips are CC0, code is MIT.
+    <a href="https://github.com/codehaks/agent-chatter">Source, install guide and your own profiles</a>.</footer>
+</main>
+
+<script>
+const CATALOG = {"languages":{"en":"English","fa":"Farsi"},"profiles":{"default":{"name":"Default","tagline":"Plain and polite. The one you can leave on in an open-plan office.","states":{"done":{"voice":"Charon","style":"Say this in a relaxed, satisfied, warm voice"},"permission":{"voice":"Kore","style":"Say this urgently but friendly, like you need attention right now"}},"clips":[{"file":"default/done-en-01.mp3","state":"done","lang":"en","voice":"Charon","text":"Done! Take a look.","seconds":1.44},{"file":"default/done-en-02.mp3","state":"done","lang":"en","voice":"Charon","text":"All finished. Your move.","seconds":1.93},{"file":"default/done-en-03.mp3","state":"done","lang":"en","voice":"Charon","text":"That's done... Over to you.","seconds":1.62},{"file":"default/done-en-04.mp3","state":"done","lang":"en","voice":"Charon","text":"Finished! That went well.","seconds":1.62},{"file":"default/done-en-05.mp3","state":"done","lang":"en","voice":"Charon","text":"Job done, boss.","seconds":1.12},{"file":"default/done-fa-01.mp3","state":"done","lang":"fa","voice":"Charon","text":"تموم شد! یه نگاه بنداز.","seconds":2.34},{"file":"default/done-fa-02.mp3","state":"done","lang":"fa","voice":"Charon","text":"همه‌ش آماده‌ست. نوبت توئه.","seconds":2.18},{"file":"default/done-fa-03.mp3","state":"done","lang":"fa","voice":"Charon","text":"کار تموم شد... حالا با تو.","seconds":2.19},{"file":"default/done-fa-04.mp3","state":"done","lang":"fa","voice":"Charon","text":"تموم شد! خوب پیش رفت.","seconds":2.06},{"file":"default/done-fa-05.mp3","state":"done","lang":"fa","voice":"Charon","text":"کار انجام شد، رئیس.","seconds":1.37},{"file":"default/permission-en-01.mp3","state":"permission","lang":"en","voice":"Kore","text":"Hey! I need your OK.","seconds":1.82},{"file":"default/permission-en-02.mp3","state":"permission","lang":"en","voice":"Kore","text":"Quick decision, please.","seconds":1.33},{"file":"default/permission-en-03.mp3","state":"permission","lang":"en","voice":"Kore","text":"Permission needed... Can I go ahead?","seconds":1.95},{"file":"default/permission-en-04.mp3","state":"permission","lang":"en","voice":"Kore","text":"I'm stuck. I need you for a second.","seconds":1.8},{"file":"default/permission-en-05.mp3","state":"permission","lang":"en","voice":"Kore","text":"Hello? Waiting for your approval.","seconds":1.69},{"file":"default/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Kore","text":"هی! تأییدت رو لازم دارم.","seconds":1.63},{"file":"default/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Kore","text":"یه تصمیم سریع، لطفاً.","seconds":1.8},{"file":"default/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Kore","text":"اجازه لازمه... می‌تونم ادامه بدم؟","seconds":2.06},{"file":"default/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Kore","text":"گیر کردم. یه لحظه بیا.","seconds":1.59},{"file":"default/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Kore","text":"الو؟ منتظر تأییدتم.","seconds":1.77}]},"drama-llama":{"name":"Drama Llama","tagline":"Every finished task is an epic movie trailer.","states":{"done":{"voice":"Algenib","style":"Say this slowly and dramatically, like an epic movie trailer narrator"},"permission":{"voice":"Fenrir","style":"Shout this urgently, like a soldier reporting to a commander on a battlefield"}},"clips":[{"file":"drama-llama/done-en-01.mp3","state":"done","lang":"en","voice":"Algenib","text":"Mission... complete.","seconds":3.84},{"file":"drama-llama/done-en-02.mp3","state":"done","lang":"en","voice":"Algenib","text":"Against all odds... it is done.","seconds":6.06},{"file":"drama-llama/done-en-03.mp3","state":"done","lang":"en","voice":"Algenib","text":"The code has spoken.","seconds":3.33},{"file":"drama-llama/done-en-04.mp3","state":"done","lang":"en","voice":"Algenib","text":"Victory... is yours.","seconds":4.21},{"file":"drama-llama/done-en-05.mp3","state":"done","lang":"en","voice":"Algenib","text":"And so... the task was finished.","seconds":5.11},{"file":"drama-llama/done-fa-01.mp3","state":"done","lang":"fa","voice":"Algenib","text":"مأموریت... انجام شد.","seconds":5.86},{"file":"drama-llama/done-fa-02.mp3","state":"done","lang":"fa","voice":"Algenib","text":"برخلاف همه‌ی پیش‌بینی‌ها... تموم شد.","seconds":8.16},{"file":"drama-llama/done-fa-03.mp3","state":"done","lang":"fa","voice":"Algenib","text":"کد حرفش رو زد.","seconds":3.53},{"file":"drama-llama/done-fa-04.mp3","state":"done","lang":"fa","voice":"Algenib","text":"پیروزی... مال توئه.","seconds":3.6},{"file":"drama-llama/done-fa-05.mp3","state":"done","lang":"fa","voice":"Algenib","text":"و این‌گونه... کار به پایان رسید.","seconds":6.6},{"file":"drama-llama/permission-en-01.mp3","state":"permission","lang":"en","voice":"Fenrir","text":"Commander! Your orders are required!","seconds":2.29},{"file":"drama-llama/permission-en-02.mp3","state":"permission","lang":"en","voice":"Fenrir","text":"Halt! Only you can authorize this.","seconds":2.64},{"file":"drama-llama/permission-en-03.mp3","state":"permission","lang":"en","voice":"Fenrir","text":"We await your command!","seconds":2.31},{"file":"drama-llama/permission-en-04.mp3","state":"permission","lang":"en","voice":"Fenrir","text":"The fate of this build... rests with you.","seconds":2.79},{"file":"drama-llama/permission-en-05.mp3","state":"permission","lang":"en","voice":"Fenrir","text":"Red alert! Approval needed!","seconds":1.64},{"file":"drama-llama/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Fenrir","text":"فرمانده! به دستور شما نیازه!","seconds":1.92},{"file":"drama-llama/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Fenrir","text":"ایست! فقط تو می‌تونی اجازه بدی.","seconds":2.49},{"file":"drama-llama/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Fenrir","text":"منتظر فرمان شماییم!","seconds":1.7},{"file":"drama-llama/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Fenrir","text":"سرنوشت این بیلد... دست توئه.","seconds":2.47},{"file":"drama-llama/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Fenrir","text":"وضعیت قرمز! تأیید لازمه!","seconds":2.36}]},"captain-sarcasm":{"name":"Captain Sarcasm","tagline":"Deeply unimpressed by everything, including you.","states":{"done":{"voice":"Zubenelgenubi","style":"Say this in a dry, bored, sarcastic deadpan voice"},"permission":{"voice":"Pulcherrima","style":"Say this in an impatient, sarcastic, slightly annoyed voice"}},"clips":[{"file":"captain-sarcasm/done-en-01.mp3","state":"done","lang":"en","voice":"Zubenelgenubi","text":"Oh look, I finished. Shocking.","seconds":3.24},{"file":"captain-sarcasm/done-en-02.mp3","state":"done","lang":"en","voice":"Zubenelgenubi","text":"Done. You're welcome.","seconds":1.71},{"file":"captain-sarcasm/done-en-03.mp3","state":"done","lang":"en","voice":"Zubenelgenubi","text":"Finished. Try to contain your excitement.","seconds":3.25},{"file":"captain-sarcasm/done-en-04.mp3","state":"done","lang":"en","voice":"Zubenelgenubi","text":"Ta-da. I guess.","seconds":2.31},{"file":"captain-sarcasm/done-en-05.mp3","state":"done","lang":"en","voice":"Zubenelgenubi","text":"All done. Again. As always.","seconds":5.29},{"file":"captain-sarcasm/done-fa-01.mp3","state":"done","lang":"fa","voice":"Zubenelgenubi","text":"اِ، تموم شد. چه عجب.","seconds":3.17},{"file":"captain-sarcasm/done-fa-02.mp3","state":"done","lang":"fa","voice":"Zubenelgenubi","text":"تموم شد. خواهش می‌کنم.","seconds":2.55},{"file":"captain-sarcasm/done-fa-03.mp3","state":"done","lang":"fa","voice":"Zubenelgenubi","text":"تموم شد. زیاد ذوق نکن.","seconds":2.15},{"file":"captain-sarcasm/done-fa-04.mp3","state":"done","lang":"fa","voice":"Zubenelgenubi","text":"تادا. فکر کنم.","seconds":1.72},{"file":"captain-sarcasm/done-fa-05.mp3","state":"done","lang":"fa","voice":"Zubenelgenubi","text":"تموم شد. باز هم. مثل همیشه.","seconds":3.42},{"file":"captain-sarcasm/permission-en-01.mp3","state":"permission","lang":"en","voice":"Pulcherrima","text":"Sorry to interrupt your coffee... I need you.","seconds":3.76},{"file":"captain-sarcasm/permission-en-02.mp3","state":"permission","lang":"en","voice":"Pulcherrima","text":"Hello? Anyone home? Approval?","seconds":2.98},{"file":"captain-sarcasm/permission-en-03.mp3","state":"permission","lang":"en","voice":"Pulcherrima","text":"I'd do it myself, but apparently I need permission.","seconds":3.94},{"file":"captain-sarcasm/permission-en-04.mp3","state":"permission","lang":"en","voice":"Pulcherrima","text":"Just click the button. Please.","seconds":2.94},{"file":"captain-sarcasm/permission-en-05.mp3","state":"permission","lang":"en","voice":"Pulcherrima","text":"Still waiting... no pressure.","seconds":4.35},{"file":"captain-sarcasm/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Pulcherrima","text":"ببخشید چاییت رو قطع کردم... کارت دارم.","seconds":3.54},{"file":"captain-sarcasm/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Pulcherrima","text":"الو؟ کسی خونه‌ست؟ تأیید؟","seconds":3.08},{"file":"captain-sarcasm/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Pulcherrima","text":"خودم انجامش می‌دادم، ولی ظاهراً اجازه لازمه.","seconds":5.33},{"file":"captain-sarcasm/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Pulcherrima","text":"فقط اون دکمه رو بزن. لطفاً.","seconds":3.19},{"file":"captain-sarcasm/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Pulcherrima","text":"هنوز منتظرم... عجله‌ای نیست.","seconds":2.53}]},"khaleh-jan":{"name":"Khaleh Jan","tagline":"Your loving auntie. Proud of you, worried you haven't eaten.","states":{"done":{"voice":"Sulafat","style":"Say this like a loving, proud, affectionate auntie talking to her favourite nephew"},"permission":{"voice":"Leda","style":"Say this like a sweet but slightly impatient auntie calling from the kitchen"}},"clips":[{"file":"khaleh-jan/done-en-01.mp3","state":"done","lang":"en","voice":"Sulafat","text":"Done, my dear! Come and see!","seconds":2.37},{"file":"khaleh-jan/done-en-02.mp3","state":"done","lang":"en","voice":"Sulafat","text":"All finished, sweetheart!","seconds":2.49},{"file":"khaleh-jan/done-en-03.mp3","state":"done","lang":"en","voice":"Sulafat","text":"Look what I made for you!","seconds":2.89},{"file":"khaleh-jan/done-en-04.mp3","state":"done","lang":"en","voice":"Sulafat","text":"Done! Now go eat something.","seconds":2.39},{"file":"khaleh-jan/done-en-05.mp3","state":"done","lang":"en","voice":"Sulafat","text":"Finished! I'm so proud of you.","seconds":2.86},{"file":"khaleh-jan/done-fa-01.mp3","state":"done","lang":"fa","voice":"Sulafat","text":"تموم شد عزیزم! بیا ببین!","seconds":2.91},{"file":"khaleh-jan/done-fa-02.mp3","state":"done","lang":"fa","voice":"Sulafat","text":"همه‌ش تموم شد قربونت برم!","seconds":2.32},{"file":"khaleh-jan/done-fa-03.mp3","state":"done","lang":"fa","voice":"Sulafat","text":"ببین چی برات درست کردم!","seconds":2.67},{"file":"khaleh-jan/done-fa-04.mp3","state":"done","lang":"fa","voice":"Sulafat","text":"تموم شد! حالا برو یه چیزی بخور.","seconds":2.73},{"file":"khaleh-jan/done-fa-05.mp3","state":"done","lang":"fa","voice":"Sulafat","text":"تموم شد! بهت افتخار می‌کنم.","seconds":3.11},{"file":"khaleh-jan/permission-en-01.mp3","state":"permission","lang":"en","voice":"Leda","text":"Azizam, I need your permission!","seconds":2.61},{"file":"khaleh-jan/permission-en-02.mp3","state":"permission","lang":"en","voice":"Leda","text":"Darling, can I go ahead?","seconds":1.99},{"file":"khaleh-jan/permission-en-03.mp3","state":"permission","lang":"en","voice":"Leda","text":"Come here a second, my love!","seconds":1.68},{"file":"khaleh-jan/permission-en-04.mp3","state":"permission","lang":"en","voice":"Leda","text":"Just say yes, sweetie.","seconds":1.92},{"file":"khaleh-jan/permission-en-05.mp3","state":"permission","lang":"en","voice":"Leda","text":"I'm waiting, dear... take your time... but hurry.","seconds":4.15},{"file":"khaleh-jan/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Leda","text":"عزیزم، اجازه‌ت رو لازم دارم!","seconds":2.16},{"file":"khaleh-jan/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Leda","text":"جانم، می‌تونم ادامه بدم؟","seconds":2.06},{"file":"khaleh-jan/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Leda","text":"یه لحظه بیا اینجا قربونت برم!","seconds":2.48},{"file":"khaleh-jan/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Leda","text":"فقط بگو آره، عزیز دلم.","seconds":2.86},{"file":"khaleh-jan/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Leda","text":"منتظرم عزیزم... عجله نکن... ولی زود بیا.","seconds":3.86}]},"goal-machine":{"name":"Goal Machine","tagline":"A football commentator who has lost all control.","states":{"done":{"voice":"Puck","style":"Shout this ecstatically, like a football commentator after a last-minute winning goal"},"permission":{"voice":"Sadachbia","style":"Say this excitedly and fast, like a football commentator at a tense moment"}},"clips":[{"file":"goal-machine/done-en-01.mp3","state":"done","lang":"en","voice":"Puck","text":"GOOOAL! It's done!","seconds":3.48},{"file":"goal-machine/done-en-02.mp3","state":"done","lang":"en","voice":"Puck","text":"What a finish! Absolutely incredible!","seconds":3.73},{"file":"goal-machine/done-en-03.mp3","state":"done","lang":"en","voice":"Puck","text":"And it's in! Task complete!","seconds":3.26},{"file":"goal-machine/done-en-04.mp3","state":"done","lang":"en","voice":"Puck","text":"Unbelievable! The crowd goes wild!","seconds":3.83},{"file":"goal-machine/done-en-05.mp3","state":"done","lang":"en","voice":"Puck","text":"Full time! Victory!","seconds":3.52},{"file":"goal-machine/done-fa-01.mp3","state":"done","lang":"fa","voice":"Puck","text":"گـــــل! تموم شد!","seconds":4.2},{"file":"goal-machine/done-fa-02.mp3","state":"done","lang":"fa","voice":"Puck","text":"چه پایانی! باورنکردنیه!","seconds":3.82},{"file":"goal-machine/done-fa-03.mp3","state":"done","lang":"fa","voice":"Puck","text":"و توپ رفت تو! کار تموم شد!","seconds":2.63},{"file":"goal-machine/done-fa-04.mp3","state":"done","lang":"fa","voice":"Puck","text":"باورنکردنیه! ورزشگاه منفجر شد!","seconds":4.42},{"file":"goal-machine/done-fa-05.mp3","state":"done","lang":"fa","voice":"Puck","text":"سوت پایان! پیروزی!","seconds":2.92},{"file":"goal-machine/permission-en-01.mp3","state":"permission","lang":"en","voice":"Sadachbia","text":"Timeout! The coach needs to decide!","seconds":2.12},{"file":"goal-machine/permission-en-02.mp3","state":"permission","lang":"en","voice":"Sadachbia","text":"VAR check! Waiting for your call!","seconds":2.06},{"file":"goal-machine/permission-en-03.mp3","state":"permission","lang":"en","voice":"Sadachbia","text":"The ball is in your court!","seconds":1.82},{"file":"goal-machine/permission-en-04.mp3","state":"permission","lang":"en","voice":"Sadachbia","text":"Coach! Substitution needs approval!","seconds":1.95},{"file":"goal-machine/permission-en-05.mp3","state":"permission","lang":"en","voice":"Sadachbia","text":"Penalty decision! Over to you, ref!","seconds":2.07},{"file":"goal-machine/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Sadachbia","text":"تایم‌اوت! مربی باید تصمیم بگیره!","seconds":2.34},{"file":"goal-machine/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Sadachbia","text":"بررسی وی‌ای‌آر! منتظر نظر توییم!","seconds":3.0},{"file":"goal-machine/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Sadachbia","text":"توپ تو زمین توئه!","seconds":1.33},{"file":"goal-machine/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Sadachbia","text":"مربی! تعویض تأیید می‌خواد!","seconds":2.21},{"file":"goal-machine/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Sadachbia","text":"پنالتی! تصمیم با شماست، داور!","seconds":2.51}]},"captain-saltbeard":{"name":"Captain Saltbeard","tagline":"A tipsy pirate who treats every merge like buried treasure.","states":{"done":{"voice":"Orus","style":"Say this like a cheerful, slightly tipsy, theatrical old pirate captain"},"permission":{"voice":"Algenib","style":"Bellow this like a gruff pirate first mate shouting across a stormy deck"}},"clips":[{"file":"captain-saltbeard/done-en-01.mp3","state":"done","lang":"en","voice":"Orus","text":"Arr! The deed be done!","seconds":2.75},{"file":"captain-saltbeard/done-en-02.mp3","state":"done","lang":"en","voice":"Orus","text":"Hoist the colours, it's finished!","seconds":2.76},{"file":"captain-saltbeard/done-en-03.mp3","state":"done","lang":"en","voice":"Orus","text":"Yo ho! Another treasure for ye!","seconds":3.9},{"file":"captain-saltbeard/done-en-04.mp3","state":"done","lang":"en","voice":"Orus","text":"The ship's in harbour, matey. All done.","seconds":3.99},{"file":"captain-saltbeard/done-en-05.mp3","state":"done","lang":"en","voice":"Orus","text":"Shiver me timbers... it actually worked!","seconds":3.43},{"file":"captain-saltbeard/done-fa-01.mp3","state":"done","lang":"fa","voice":"Orus","text":"آرر! کار تموم شد!","seconds":3.03},{"file":"captain-saltbeard/done-fa-02.mp3","state":"done","lang":"fa","voice":"Orus","text":"پرچم رو بالا ببرید، تموم شد!","seconds":3.6},{"file":"captain-saltbeard/done-fa-03.mp3","state":"done","lang":"fa","voice":"Orus","text":"یو هو! یه گنج دیگه برای تو!","seconds":3.63},{"file":"captain-saltbeard/done-fa-04.mp3","state":"done","lang":"fa","voice":"Orus","text":"کشتی به بندر رسید، رفیق. تموم شد.","seconds":4.54},{"file":"captain-saltbeard/done-fa-05.mp3","state":"done","lang":"fa","voice":"Orus","text":"ای وای ریش من... واقعاً کار کرد!","seconds":4.15},{"file":"captain-saltbeard/permission-en-01.mp3","state":"permission","lang":"en","voice":"Algenib","text":"All hands! The captain needs ye!","seconds":3.25},{"file":"captain-saltbeard/permission-en-02.mp3","state":"permission","lang":"en","voice":"Algenib","text":"Land ho! Shall we drop anchor or sail on?","seconds":4.14},{"file":"captain-saltbeard/permission-en-03.mp3","state":"permission","lang":"en","voice":"Algenib","text":"Ye must decide, matey, or walk the plank!","seconds":3.55},{"file":"captain-saltbeard/permission-en-04.mp3","state":"permission","lang":"en","voice":"Algenib","text":"Captain! Orders, if ye please!","seconds":3.15},{"file":"captain-saltbeard/permission-en-05.mp3","state":"permission","lang":"en","voice":"Algenib","text":"Arr, I be waitin' on yer word!","seconds":2.35},{"file":"captain-saltbeard/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Algenib","text":"همه روی عرشه! کاپیتان کارت داره!","seconds":3.6},{"file":"captain-saltbeard/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Algenib","text":"خشکی دیده شد! لنگر بندازیم یا ادامه بدیم؟","seconds":4.94},{"file":"captain-saltbeard/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Algenib","text":"باید تصمیم بگیری رفیق، وگرنه می‌ری رو تخته!","seconds":4.64},{"file":"captain-saltbeard/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Algenib","text":"کاپیتان! دستور بدید لطفاً!","seconds":3.57},{"file":"captain-saltbeard/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Algenib","text":"آرر، منتظر حرف توام!","seconds":2.87}]},"master-oom":{"name":"Master Oom","tagline":"An ancient space mystic who has seen ten thousand builds.","states":{"done":{"voice":"Gacrux","style":"Say this slowly and serenely, like an ancient, wise and mysterious mystic from a distant galaxy"},"permission":{"voice":"Enceladus","style":"Whisper this mysteriously and gravely, like an old mystic sensing something important"}},"clips":[{"file":"master-oom/done-en-01.mp3","state":"done","lang":"en","voice":"Gacrux","text":"The stars align. It is finished.","seconds":4.79},{"file":"master-oom/done-en-02.mp3","state":"done","lang":"en","voice":"Gacrux","text":"Balance has returned to the code.","seconds":4.75},{"file":"master-oom/done-en-03.mp3","state":"done","lang":"en","voice":"Gacrux","text":"As foreseen... it is done.","seconds":5.36},{"file":"master-oom/done-en-04.mp3","state":"done","lang":"en","voice":"Gacrux","text":"The path was long. The path is complete.","seconds":6.53},{"file":"master-oom/done-en-05.mp3","state":"done","lang":"en","voice":"Gacrux","text":"Breathe, young one. Your work is done.","seconds":5.96},{"file":"master-oom/done-fa-01.mp3","state":"done","lang":"fa","voice":"Gacrux","text":"ستاره‌ها هم‌راستا شدند. تمام شد.","seconds":6.5},{"file":"master-oom/done-fa-02.mp3","state":"done","lang":"fa","voice":"Gacrux","text":"تعادل به کد بازگشت.","seconds":5.24},{"file":"master-oom/done-fa-03.mp3","state":"done","lang":"fa","voice":"Gacrux","text":"همان‌طور که پیش‌بینی شده بود... انجام شد.","seconds":6.44},{"file":"master-oom/done-fa-04.mp3","state":"done","lang":"fa","voice":"Gacrux","text":"راه طولانی بود. راه به پایان رسید.","seconds":6.99},{"file":"master-oom/done-fa-05.mp3","state":"done","lang":"fa","voice":"Gacrux","text":"نفس بکش، جوان. کارت تمام شد.","seconds":6.24},{"file":"master-oom/permission-en-01.mp3","state":"permission","lang":"en","voice":"Enceladus","text":"A choice awaits you, young one.","seconds":3.03},{"file":"master-oom/permission-en-02.mp3","state":"permission","lang":"en","voice":"Enceladus","text":"The future is clouded... only you can clear it.","seconds":4.94},{"file":"master-oom/permission-en-03.mp3","state":"permission","lang":"en","voice":"Enceladus","text":"I sense... hesitation. Decide.","seconds":8.61},{"file":"master-oom/permission-en-04.mp3","state":"permission","lang":"en","voice":"Enceladus","text":"Two paths lie before us. Choose.","seconds":4.6},{"file":"master-oom/permission-en-05.mp3","state":"permission","lang":"en","voice":"Enceladus","text":"I have patience. But not forever.","seconds":5.26},{"file":"master-oom/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Enceladus","text":"انتخابی در انتظار توست، جوان.","seconds":5.09},{"file":"master-oom/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Enceladus","text":"آینده مه‌آلود است... فقط تو می‌توانی روشنش کنی.","seconds":6.21},{"file":"master-oom/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Enceladus","text":"تردید را حس می‌کنم... تصمیم بگیر.","seconds":3.95},{"file":"master-oom/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Enceladus","text":"دو راه پیش روی ماست. انتخاب کن.","seconds":4.26},{"file":"master-oom/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Enceladus","text":"صبر دارم. ولی نه تا ابد.","seconds":3.22}]},"dr-actually":{"name":"Dr. Actually","tagline":"A genius physicist who is never wrong, and makes sure you know it.","states":{"done":{"voice":"Iapetus","style":"Say this in a smug, precise, condescending know-it-all voice"},"permission":{"voice":"Erinome","style":"Say this in an exasperated, pedantic, impatient know-it-all voice"}},"clips":[{"file":"dr-actually/done-en-01.mp3","state":"done","lang":"en","voice":"Iapetus","text":"Done. Obviously.","seconds":2.66},{"file":"dr-actually/done-en-02.mp3","state":"done","lang":"en","voice":"Iapetus","text":"Finished. As I predicted, with ninety-nine percent confidence.","seconds":5.6},{"file":"dr-actually/done-en-03.mp3","state":"done","lang":"en","voice":"Iapetus","text":"Task complete. Try to keep up.","seconds":2.8},{"file":"dr-actually/done-en-04.mp3","state":"done","lang":"en","voice":"Iapetus","text":"Done. You may now applaud.","seconds":2.54},{"file":"dr-actually/done-en-05.mp3","state":"done","lang":"en","voice":"Iapetus","text":"Technically, I finished four seconds ago.","seconds":3.92},{"file":"dr-actually/done-fa-01.mp3","state":"done","lang":"fa","voice":"Iapetus","text":"تموم شد. بدیهیه.","seconds":2.6},{"file":"dr-actually/done-fa-02.mp3","state":"done","lang":"fa","voice":"Iapetus","text":"تموم شد. همون‌طور که با نود و نه درصد اطمینان پیش‌بینی کرده بودم.","seconds":5.35},{"file":"dr-actually/done-fa-03.mp3","state":"done","lang":"fa","voice":"Iapetus","text":"کار تموم شد. سعی کن عقب نمونی.","seconds":3.21},{"file":"dr-actually/done-fa-04.mp3","state":"done","lang":"fa","voice":"Iapetus","text":"تموم شد. حالا می‌تونی تشویق کنی.","seconds":2.83},{"file":"dr-actually/done-fa-05.mp3","state":"done","lang":"fa","voice":"Iapetus","text":"از نظر فنی، چهار ثانیه پیش تموم شد.","seconds":3.76},{"file":"dr-actually/permission-en-01.mp3","state":"permission","lang":"en","voice":"Erinome","text":"Statistically, approving this is the rational choice.","seconds":4.5},{"file":"dr-actually/permission-en-02.mp3","state":"permission","lang":"en","voice":"Erinome","text":"I require your input. Try not to overthink it.","seconds":3.73},{"file":"dr-actually/permission-en-03.mp3","state":"permission","lang":"en","voice":"Erinome","text":"Your approval, please. I'll wait. Reluctantly.","seconds":4.59},{"file":"dr-actually/permission-en-04.mp3","state":"permission","lang":"en","voice":"Erinome","text":"This decision is above my pay grade. Which is zero.","seconds":4.97},{"file":"dr-actually/permission-en-05.mp3","state":"permission","lang":"en","voice":"Erinome","text":"Actually, I need you to click yes.","seconds":3.09},{"file":"dr-actually/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Erinome","text":"از نظر آماری، تأیید کردن منطقی‌ترین انتخابه.","seconds":3.98},{"file":"dr-actually/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Erinome","text":"به نظرت نیاز دارم. زیاد فکر نکن.","seconds":3.8},{"file":"dr-actually/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Erinome","text":"تأییدت لطفاً. صبر می‌کنم. با اکراه.","seconds":3.32},{"file":"dr-actually/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Erinome","text":"این تصمیم از حقوق من بالاتره. که صفره.","seconds":5.15},{"file":"dr-actually/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Erinome","text":"در واقع، لازمه روی بله بزنی.","seconds":2.83}]},"unit-b33p":{"name":"Unit B-33P","tagline":"An overly cheerful robot butler with a joy subroutine it cannot turn off.","states":{"done":{"voice":"Puck","style":"Say this like a very cheerful little robot, in a bright, slightly mechanical, staccato voice"},"permission":{"voice":"Kore","style":"Say this like an alarmed little robot raising an alert, in a fast, slightly mechanical voice"}},"clips":[{"file":"unit-b33p/done-en-01.mp3","state":"done","lang":"en","voice":"Puck","text":"Task status: complete. Joy levels rising.","seconds":3.4},{"file":"unit-b33p/done-en-02.mp3","state":"done","lang":"en","voice":"Puck","text":"Beep boop! Mission accomplished!","seconds":2.58},{"file":"unit-b33p/done-en-03.mp3","state":"done","lang":"en","voice":"Puck","text":"Processing complete. You are welcome, human.","seconds":3.62},{"file":"unit-b33p/done-en-04.mp3","state":"done","lang":"en","voice":"Puck","text":"Done! Initiating victory dance.","seconds":2.76},{"file":"unit-b33p/done-en-05.mp3","state":"done","lang":"en","voice":"Puck","text":"All systems green. I am very proud.","seconds":3.33},{"file":"unit-b33p/done-fa-01.mp3","state":"done","lang":"fa","voice":"Puck","text":"وضعیت کار: تکمیل شد. سطح شادی در حال افزایش.","seconds":6.62},{"file":"unit-b33p/done-fa-02.mp3","state":"done","lang":"fa","voice":"Puck","text":"بیپ بوپ! مأموریت انجام شد!","seconds":3.36},{"file":"unit-b33p/done-fa-03.mp3","state":"done","lang":"fa","voice":"Puck","text":"پردازش تموم شد. خواهش می‌کنم، انسان.","seconds":3.93},{"file":"unit-b33p/done-fa-04.mp3","state":"done","lang":"fa","voice":"Puck","text":"تموم شد! شروع رقص پیروزی.","seconds":3.64},{"file":"unit-b33p/done-fa-05.mp3","state":"done","lang":"fa","voice":"Puck","text":"همه‌ی سیستم‌ها سبز. خیلی افتخار می‌کنم.","seconds":4.19},{"file":"unit-b33p/permission-en-01.mp3","state":"permission","lang":"en","voice":"Kore","text":"Warning! Human input required! Beep!","seconds":3.21},{"file":"unit-b33p/permission-en-02.mp3","state":"permission","lang":"en","voice":"Kore","text":"Error four oh one: approval not found.","seconds":2.88},{"file":"unit-b33p/permission-en-03.mp3","state":"permission","lang":"en","voice":"Kore","text":"Alert! Alert! Please press a button!","seconds":2.44},{"file":"unit-b33p/permission-en-04.mp3","state":"permission","lang":"en","voice":"Kore","text":"Requesting authorization. Please, human.","seconds":2.77},{"file":"unit-b33p/permission-en-05.mp3","state":"permission","lang":"en","voice":"Kore","text":"Waiting for human... still waiting... beep.","seconds":2.84},{"file":"unit-b33p/permission-fa-01.mp3","state":"permission","lang":"fa","voice":"Kore","text":"هشدار! ورودی انسان لازمه! بیپ!","seconds":2.68},{"file":"unit-b33p/permission-fa-02.mp3","state":"permission","lang":"fa","voice":"Kore","text":"خطای چهارصد و یک: تأیید پیدا نشد.","seconds":3.95},{"file":"unit-b33p/permission-fa-03.mp3","state":"permission","lang":"fa","voice":"Kore","text":"هشدار! هشدار! لطفاً یه دکمه رو بزن!","seconds":3.51},{"file":"unit-b33p/permission-fa-04.mp3","state":"permission","lang":"fa","voice":"Kore","text":"درخواست مجوز. لطفاً، انسان.","seconds":3.13},{"file":"unit-b33p/permission-fa-05.mp3","state":"permission","lang":"fa","voice":"Kore","text":"منتظر انسان... هنوز منتظر... بیپ.","seconds":2.46}]}}};
+const LABEL = { done: ["Done", "Claude finished its turn"], permission: ["Needs approval", "Claude is waiting for you"] };
+const RTL = new Set(["fa", "ar", "he", "ur"]);
+const LANGS = Object.keys(CATALOG.languages);
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let stars = new Set(store.get("ac-stars", []));
+let current = store.get("ac-profile", Object.keys(CATALOG.profiles)[0]);
+if (!CATALOG.profiles[current]) current = Object.keys(CATALOG.profiles)[0];
+let lang = store.get("ac-lang", "mix");
+if (lang !== "mix" && !LANGS.includes(lang)) lang = "mix";
+
+const audio = new Audio();
+let token = 0;
+const mark = f => document.querySelectorAll(".clip").forEach(el => el.classList.toggle("playing", el.dataset.file === f));
+function stop() { token++; audio.pause(); mark(null); }
+function playList(files) {
+  stop();
+  const my = token, q = files.slice();
+  const next = () => {
+    if (my !== token) return;
+    const f = q.shift();
+    if (!f) return mark(null);
+    mark(f);
+    audio.src = "../sounds/" + f.split("/").map(encodeURIComponent).join("/");
+    audio.onended = () => { mark(null); setTimeout(next, 700); };
+    audio.play().catch(() => mark(null));
+  };
+  next();
+}
+const clips = () => CATALOG.profiles[current].clips;
+
+function clipEl(c) {
+  const d = document.createElement("div");
+  d.className = "clip"; d.dataset.file = c.file;
+  d.innerHTML = `<button class="play" title="Play" aria-label="Play">&#9654;</button><div class="text"></div>
+    <span class="dur">${c.seconds.toFixed(1)} s</span>
+    <button class="star${stars.has(c.file) ? " on" : ""}" title="Star" aria-label="Star">&#9733;</button>`;
+  const t = d.querySelector(".text");
+  t.textContent = c.text;
+  if (RTL.has(c.lang)) { t.classList.add("rtl"); t.lang = c.lang; }
+  d.querySelector(".play").onclick = () => playList([c.file]);
+  d.querySelector(".star").onclick = e => {
+    stars.has(c.file) ? stars.delete(c.file) : stars.add(c.file);
+    e.currentTarget.classList.toggle("on"); store.set("ac-stars", [...stars]);
+  };
+  return d;
+}
+
+function renderTabs() {
+  const t = document.getElementById("tabs");
+  t.innerHTML = "";
+  for (const [id, p] of Object.entries(CATALOG.profiles)) {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", id === current);
+    b.innerHTML = "<strong></strong><span></span>";
+    b.querySelector("strong").textContent = p.name;
+    b.querySelector("span").textContent = p.tagline;
+    b.onclick = () => { current = id; store.set("ac-profile", id); stop(); renderAll(); };
+    t.append(b);
+  }
+}
+function renderLang() {
+  const seg = document.getElementById("lang");
+  seg.innerHTML = "";
+  for (const l of [...LANGS, "mix"]) {
+    const b = document.createElement("button");
+    b.textContent = l === "mix" ? "Mix" : l.toUpperCase();
+    b.title = l === "mix" ? "All languages" : CATALOG.languages[l];
+    b.setAttribute("aria-pressed", l === lang);
+    b.onclick = () => { lang = l; store.set("ac-lang", l); renderLang(); };
+    seg.append(b);
+  }
+  document.getElementById("cmd").textContent = `/chatter ${current} ${lang}`;
+}
+function renderSections() {
+  const root = document.getElementById("sections");
+  root.innerHTML = "";
+  const p = CATALOG.profiles[current];
+  for (const state of ["done", "permission"]) {
+    const info = p.states[state];
+    const s = document.createElement("section");
+    s.className = state;
+    s.innerHTML = `<div class="head"><h2>${LABEL[state][0]}</h2><span class="tag">${LABEL[state][1]}</span>
+      <span class="meta"></span><div class="actions"></div></div>
+      <div class="grid" style="--langs:${LANGS.length}"><div></div></div>`;
+    s.querySelector(".meta").textContent = `Voice: ${info.voice}. Direction: "${info.style}"`;
+    const actions = s.querySelector(".actions");
+    const byLang = Object.fromEntries(LANGS.map(l => [l, p.clips.filter(c => c.state === state && c.lang === l)]));
+    for (const l of LANGS) {
+      const b = document.createElement("button");
+      b.textContent = `All ${CATALOG.languages[l]}`;
+      b.onclick = () => playList(byLang[l].map(c => c.file));
+      actions.append(b);
+    }
+    const g = s.querySelector(".grid");
+    for (const l of LANGS) {
+      const h = document.createElement("div"); h.className = "colhead"; h.textContent = CATALOG.languages[l]; g.append(h);
+    }
+    const rows = Math.max(...LANGS.map(l => byLang[l].length));
+    for (let i = 0; i < rows; i++) {
+      const n = document.createElement("div"); n.className = "num"; n.textContent = i + 1; g.append(n);
+      for (const l of LANGS) g.append(byLang[l][i] ? clipEl(byLang[l][i]) : document.createElement("div"));
+    }
+    root.append(s);
+  }
+}
+function renderAll() { renderTabs(); renderLang(); renderSections(); }
+
+document.querySelector(".toolbar").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  if (b.dataset.act === "stop") stop();
+  if (b.dataset.act === "starred") playList(clips().filter(c => stars.has(c.file)).map(c => c.file));
+  if (b.dataset.act === "hook") {
+    const pool = clips().filter(c => c.state === b.dataset.state && (lang === "mix" || c.lang === lang));
+    if (pool.length) playList([pool[Math.floor(Math.random() * pool.length)].file]);
+  }
+});
+renderAll();
+</script>
+</body>
+</html>

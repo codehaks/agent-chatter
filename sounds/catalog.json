@@ -1,0 +1,1772 @@
+{
+ "languages": {
+  "en": "English",
+  "fa": "Farsi"
+ },
+ "profiles": {
+  "default": {
+   "name": "Default",
+   "tagline": "Plain and polite. The one you can leave on in an open-plan office.",
+   "states": {
+    "done": {
+     "voice": "Charon",
+     "style": "Say this in a relaxed, satisfied, warm voice"
+    },
+    "permission": {
+     "voice": "Kore",
+     "style": "Say this urgently but friendly, like you need attention right now"
+    }
+   },
+   "clips": [
+    {
+     "file": "default/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Charon",
+     "text": "Done! Take a look.",
+     "hash": "75ab43f2f6fe0a1b",
+     "seconds": 1.44
+    },
+    {
+     "file": "default/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Charon",
+     "text": "All finished. Your move.",
+     "hash": "b68cba9a5af3c99a",
+     "seconds": 1.93
+    },
+    {
+     "file": "default/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Charon",
+     "text": "That's done... Over to you.",
+     "hash": "5b2f9550e02110c0",
+     "seconds": 1.62
+    },
+    {
+     "file": "default/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Charon",
+     "text": "Finished! That went well.",
+     "hash": "7a42944929f6d9d7",
+     "seconds": 1.62
+    },
+    {
+     "file": "default/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Charon",
+     "text": "Job done, boss.",
+     "hash": "bd72d2b2dc359a4b",
+     "seconds": 1.12
+    },
+    {
+     "file": "default/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Charon",
+     "text": "تموم شد! یه نگاه بنداز.",
+     "hash": "6cc18710d3e86b17",
+     "seconds": 2.34
+    },
+    {
+     "file": "default/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Charon",
+     "text": "همه‌ش آماده‌ست. نوبت توئه.",
+     "hash": "8158c3b6a01c67d8",
+     "seconds": 2.18
+    },
+    {
+     "file": "default/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Charon",
+     "text": "کار تموم شد... حالا با تو.",
+     "hash": "cacbea74bb024d44",
+     "seconds": 2.19
+    },
+    {
+     "file": "default/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Charon",
+     "text": "تموم شد! خوب پیش رفت.",
+     "hash": "80f88b0fb9f9e1d6",
+     "seconds": 2.06
+    },
+    {
+     "file": "default/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Charon",
+     "text": "کار انجام شد، رئیس.",
+     "hash": "70044002ca7e4e2c",
+     "seconds": 1.37
+    },
+    {
+     "file": "default/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Hey! I need your OK.",
+     "hash": "84e5783a8204a0d7",
+     "seconds": 1.82
+    },
+    {
+     "file": "default/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Quick decision, please.",
+     "hash": "52051713e66d2dd0",
+     "seconds": 1.33
+    },
+    {
+     "file": "default/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Permission needed... Can I go ahead?",
+     "hash": "4d890a9a5f79714c",
+     "seconds": 1.95
+    },
+    {
+     "file": "default/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "I'm stuck. I need you for a second.",
+     "hash": "9ee0d1ed1d3d35f8",
+     "seconds": 1.8
+    },
+    {
+     "file": "default/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Hello? Waiting for your approval.",
+     "hash": "e9b442221e05db74",
+     "seconds": 1.69
+    },
+    {
+     "file": "default/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "هی! تأییدت رو لازم دارم.",
+     "hash": "db813363bbc56a74",
+     "seconds": 1.63
+    },
+    {
+     "file": "default/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "یه تصمیم سریع، لطفاً.",
+     "hash": "26919a74b62b1fe0",
+     "seconds": 1.8
+    },
+    {
+     "file": "default/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "اجازه لازمه... می‌تونم ادامه بدم؟",
+     "hash": "77c788adfec50b04",
+     "seconds": 2.06
+    },
+    {
+     "file": "default/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "گیر کردم. یه لحظه بیا.",
+     "hash": "49362ea7286df19e",
+     "seconds": 1.59
+    },
+    {
+     "file": "default/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "الو؟ منتظر تأییدتم.",
+     "hash": "4ad07c0f9490cf81",
+     "seconds": 1.77
+    }
+   ]
+  },
+  "drama-llama": {
+   "name": "Drama Llama",
+   "tagline": "Every finished task is an epic movie trailer.",
+   "states": {
+    "done": {
+     "voice": "Algenib",
+     "style": "Say this slowly and dramatically, like an epic movie trailer narrator"
+    },
+    "permission": {
+     "voice": "Fenrir",
+     "style": "Shout this urgently, like a soldier reporting to a commander on a battlefield"
+    }
+   },
+   "clips": [
+    {
+     "file": "drama-llama/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Mission... complete.",
+     "hash": "a6e453eebca92408",
+     "seconds": 3.84
+    },
+    {
+     "file": "drama-llama/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Against all odds... it is done.",
+     "hash": "8fa1698e18cff925",
+     "seconds": 6.06
+    },
+    {
+     "file": "drama-llama/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "The code has spoken.",
+     "hash": "73df8aa9bf1681c3",
+     "seconds": 3.33
+    },
+    {
+     "file": "drama-llama/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Victory... is yours.",
+     "hash": "da122f1c764768d5",
+     "seconds": 4.21
+    },
+    {
+     "file": "drama-llama/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "And so... the task was finished.",
+     "hash": "398359fda010bd10",
+     "seconds": 5.11
+    },
+    {
+     "file": "drama-llama/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "مأموریت... انجام شد.",
+     "hash": "0d8fb526f5d4afcd",
+     "seconds": 5.86
+    },
+    {
+     "file": "drama-llama/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "برخلاف همه‌ی پیش‌بینی‌ها... تموم شد.",
+     "hash": "c6e4c3d79ab9758e",
+     "seconds": 8.16
+    },
+    {
+     "file": "drama-llama/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "کد حرفش رو زد.",
+     "hash": "4034e24ae7bffe44",
+     "seconds": 3.53
+    },
+    {
+     "file": "drama-llama/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "پیروزی... مال توئه.",
+     "hash": "38d44c014383d5cd",
+     "seconds": 3.6
+    },
+    {
+     "file": "drama-llama/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "و این‌گونه... کار به پایان رسید.",
+     "hash": "ee3c89494579d733",
+     "seconds": 6.6
+    },
+    {
+     "file": "drama-llama/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Fenrir",
+     "text": "Commander! Your orders are required!",
+     "hash": "30754ba10a0023ae",
+     "seconds": 2.29
+    },
+    {
+     "file": "drama-llama/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Fenrir",
+     "text": "Halt! Only you can authorize this.",
+     "hash": "5e643e22a71e2199",
+     "seconds": 2.64
+    },
+    {
+     "file": "drama-llama/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Fenrir",
+     "text": "We await your command!",
+     "hash": "c53358fda2b963bc",
+     "seconds": 2.31
+    },
+    {
+     "file": "drama-llama/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Fenrir",
+     "text": "The fate of this build... rests with you.",
+     "hash": "8f40f6ab53c9cfa1",
+     "seconds": 2.79
+    },
+    {
+     "file": "drama-llama/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Fenrir",
+     "text": "Red alert! Approval needed!",
+     "hash": "c5cf87eec5a05d24",
+     "seconds": 1.64
+    },
+    {
+     "file": "drama-llama/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Fenrir",
+     "text": "فرمانده! به دستور شما نیازه!",
+     "hash": "58b331df2ac33481",
+     "seconds": 1.92
+    },
+    {
+     "file": "drama-llama/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Fenrir",
+     "text": "ایست! فقط تو می‌تونی اجازه بدی.",
+     "hash": "c32ce7e6970d4c6b",
+     "seconds": 2.49
+    },
+    {
+     "file": "drama-llama/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Fenrir",
+     "text": "منتظر فرمان شماییم!",
+     "hash": "13dea0fbfc3e5d04",
+     "seconds": 1.7
+    },
+    {
+     "file": "drama-llama/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Fenrir",
+     "text": "سرنوشت این بیلد... دست توئه.",
+     "hash": "136c511586ed260a",
+     "seconds": 2.47
+    },
+    {
+     "file": "drama-llama/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Fenrir",
+     "text": "وضعیت قرمز! تأیید لازمه!",
+     "hash": "0120597cc42694a4",
+     "seconds": 2.36
+    }
+   ]
+  },
+  "captain-sarcasm": {
+   "name": "Captain Sarcasm",
+   "tagline": "Deeply unimpressed by everything, including you.",
+   "states": {
+    "done": {
+     "voice": "Zubenelgenubi",
+     "style": "Say this in a dry, bored, sarcastic deadpan voice"
+    },
+    "permission": {
+     "voice": "Pulcherrima",
+     "style": "Say this in an impatient, sarcastic, slightly annoyed voice"
+    }
+   },
+   "clips": [
+    {
+     "file": "captain-sarcasm/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Zubenelgenubi",
+     "text": "Oh look, I finished. Shocking.",
+     "hash": "ea4ad9dd1a5132f1",
+     "seconds": 3.24
+    },
+    {
+     "file": "captain-sarcasm/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Zubenelgenubi",
+     "text": "Done. You're welcome.",
+     "hash": "a36a3c086fdfdda2",
+     "seconds": 1.71
+    },
+    {
+     "file": "captain-sarcasm/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Zubenelgenubi",
+     "text": "Finished. Try to contain your excitement.",
+     "hash": "632d1ab2a0b14dc7",
+     "seconds": 3.25
+    },
+    {
+     "file": "captain-sarcasm/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Zubenelgenubi",
+     "text": "Ta-da. I guess.",
+     "hash": "58336ce29313d986",
+     "seconds": 2.31
+    },
+    {
+     "file": "captain-sarcasm/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Zubenelgenubi",
+     "text": "All done. Again. As always.",
+     "hash": "3345794c627b8df2",
+     "seconds": 5.29
+    },
+    {
+     "file": "captain-sarcasm/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Zubenelgenubi",
+     "text": "اِ، تموم شد. چه عجب.",
+     "hash": "93f44a87aa173caf",
+     "seconds": 3.17
+    },
+    {
+     "file": "captain-sarcasm/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Zubenelgenubi",
+     "text": "تموم شد. خواهش می‌کنم.",
+     "hash": "afb876a912ba24b4",
+     "seconds": 2.55
+    },
+    {
+     "file": "captain-sarcasm/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Zubenelgenubi",
+     "text": "تموم شد. زیاد ذوق نکن.",
+     "hash": "5460fdc7436f2831",
+     "seconds": 2.15
+    },
+    {
+     "file": "captain-sarcasm/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Zubenelgenubi",
+     "text": "تادا. فکر کنم.",
+     "hash": "335beaaac8bd6e63",
+     "seconds": 1.72
+    },
+    {
+     "file": "captain-sarcasm/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Zubenelgenubi",
+     "text": "تموم شد. باز هم. مثل همیشه.",
+     "hash": "4792b9b424633840",
+     "seconds": 3.42
+    },
+    {
+     "file": "captain-sarcasm/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Pulcherrima",
+     "text": "Sorry to interrupt your coffee... I need you.",
+     "hash": "dc3b778f88b4b277",
+     "seconds": 3.76
+    },
+    {
+     "file": "captain-sarcasm/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Pulcherrima",
+     "text": "Hello? Anyone home? Approval?",
+     "hash": "df318cfd3aa4d49c",
+     "seconds": 2.98
+    },
+    {
+     "file": "captain-sarcasm/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Pulcherrima",
+     "text": "I'd do it myself, but apparently I need permission.",
+     "hash": "cf622ee1a8bb2715",
+     "seconds": 3.94
+    },
+    {
+     "file": "captain-sarcasm/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Pulcherrima",
+     "text": "Just click the button. Please.",
+     "hash": "ac2007acc519eee6",
+     "seconds": 2.94
+    },
+    {
+     "file": "captain-sarcasm/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Pulcherrima",
+     "text": "Still waiting... no pressure.",
+     "hash": "99576db3f765eae4",
+     "seconds": 4.35
+    },
+    {
+     "file": "captain-sarcasm/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Pulcherrima",
+     "text": "ببخشید چاییت رو قطع کردم... کارت دارم.",
+     "hash": "73a14e9efdd68e14",
+     "seconds": 3.54
+    },
+    {
+     "file": "captain-sarcasm/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Pulcherrima",
+     "text": "الو؟ کسی خونه‌ست؟ تأیید؟",
+     "hash": "ccab12aaedb57b87",
+     "seconds": 3.08
+    },
+    {
+     "file": "captain-sarcasm/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Pulcherrima",
+     "text": "خودم انجامش می‌دادم، ولی ظاهراً اجازه لازمه.",
+     "hash": "067b7db694ab2df0",
+     "seconds": 5.33
+    },
+    {
+     "file": "captain-sarcasm/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Pulcherrima",
+     "text": "فقط اون دکمه رو بزن. لطفاً.",
+     "hash": "a2c8117dafd83b04",
+     "seconds": 3.19
+    },
+    {
+     "file": "captain-sarcasm/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Pulcherrima",
+     "text": "هنوز منتظرم... عجله‌ای نیست.",
+     "hash": "50fb6a1c178d55f9",
+     "seconds": 2.53
+    }
+   ]
+  },
+  "khaleh-jan": {
+   "name": "Khaleh Jan",
+   "tagline": "Your loving auntie. Proud of you, worried you haven't eaten.",
+   "states": {
+    "done": {
+     "voice": "Sulafat",
+     "style": "Say this like a loving, proud, affectionate auntie talking to her favourite nephew"
+    },
+    "permission": {
+     "voice": "Leda",
+     "style": "Say this like a sweet but slightly impatient auntie calling from the kitchen"
+    }
+   },
+   "clips": [
+    {
+     "file": "khaleh-jan/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Sulafat",
+     "text": "Done, my dear! Come and see!",
+     "hash": "430e741af9612f77",
+     "seconds": 2.37
+    },
+    {
+     "file": "khaleh-jan/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Sulafat",
+     "text": "All finished, sweetheart!",
+     "hash": "ec028d99980bd742",
+     "seconds": 2.49
+    },
+    {
+     "file": "khaleh-jan/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Sulafat",
+     "text": "Look what I made for you!",
+     "hash": "93ddc606d4d9a3f8",
+     "seconds": 2.89
+    },
+    {
+     "file": "khaleh-jan/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Sulafat",
+     "text": "Done! Now go eat something.",
+     "hash": "3e3e285df9292b8e",
+     "seconds": 2.39
+    },
+    {
+     "file": "khaleh-jan/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Sulafat",
+     "text": "Finished! I'm so proud of you.",
+     "hash": "53a41187d5b9e3ec",
+     "seconds": 2.86
+    },
+    {
+     "file": "khaleh-jan/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Sulafat",
+     "text": "تموم شد عزیزم! بیا ببین!",
+     "hash": "cda127efce13e0f5",
+     "seconds": 2.91
+    },
+    {
+     "file": "khaleh-jan/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Sulafat",
+     "text": "همه‌ش تموم شد قربونت برم!",
+     "hash": "62043c34b9d2a80d",
+     "seconds": 2.32
+    },
+    {
+     "file": "khaleh-jan/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Sulafat",
+     "text": "ببین چی برات درست کردم!",
+     "hash": "a1aaa4e572664c5b",
+     "seconds": 2.67
+    },
+    {
+     "file": "khaleh-jan/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Sulafat",
+     "text": "تموم شد! حالا برو یه چیزی بخور.",
+     "hash": "49eec40e03f5f030",
+     "seconds": 2.73
+    },
+    {
+     "file": "khaleh-jan/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Sulafat",
+     "text": "تموم شد! بهت افتخار می‌کنم.",
+     "hash": "ed0170f38f9f19d5",
+     "seconds": 3.11
+    },
+    {
+     "file": "khaleh-jan/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Leda",
+     "text": "Azizam, I need your permission!",
+     "hash": "a434aeb990458da4",
+     "seconds": 2.61
+    },
+    {
+     "file": "khaleh-jan/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Leda",
+     "text": "Darling, can I go ahead?",
+     "hash": "90c9913cf29c3941",
+     "seconds": 1.99
+    },
+    {
+     "file": "khaleh-jan/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Leda",
+     "text": "Come here a second, my love!",
+     "hash": "f72778ee79d4757b",
+     "seconds": 1.68
+    },
+    {
+     "file": "khaleh-jan/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Leda",
+     "text": "Just say yes, sweetie.",
+     "hash": "93461993b3c34ecb",
+     "seconds": 1.92
+    },
+    {
+     "file": "khaleh-jan/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Leda",
+     "text": "I'm waiting, dear... take your time... but hurry.",
+     "hash": "edbfe0eb77b4bdb8",
+     "seconds": 4.15
+    },
+    {
+     "file": "khaleh-jan/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Leda",
+     "text": "عزیزم، اجازه‌ت رو لازم دارم!",
+     "hash": "ca82576fd13e579b",
+     "seconds": 2.16
+    },
+    {
+     "file": "khaleh-jan/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Leda",
+     "text": "جانم، می‌تونم ادامه بدم؟",
+     "hash": "422b86d9e96c8edc",
+     "seconds": 2.06
+    },
+    {
+     "file": "khaleh-jan/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Leda",
+     "text": "یه لحظه بیا اینجا قربونت برم!",
+     "hash": "b297fc9ad6fcc418",
+     "seconds": 2.48
+    },
+    {
+     "file": "khaleh-jan/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Leda",
+     "text": "فقط بگو آره، عزیز دلم.",
+     "hash": "f8b50665fb5dbf86",
+     "seconds": 2.86
+    },
+    {
+     "file": "khaleh-jan/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Leda",
+     "text": "منتظرم عزیزم... عجله نکن... ولی زود بیا.",
+     "hash": "5adfc105242a3782",
+     "seconds": 3.86
+    }
+   ]
+  },
+  "goal-machine": {
+   "name": "Goal Machine",
+   "tagline": "A football commentator who has lost all control.",
+   "states": {
+    "done": {
+     "voice": "Puck",
+     "style": "Shout this ecstatically, like a football commentator after a last-minute winning goal"
+    },
+    "permission": {
+     "voice": "Sadachbia",
+     "style": "Say this excitedly and fast, like a football commentator at a tense moment"
+    }
+   },
+   "clips": [
+    {
+     "file": "goal-machine/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "GOOOAL! It's done!",
+     "hash": "3cd409384492703c",
+     "seconds": 3.48
+    },
+    {
+     "file": "goal-machine/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "What a finish! Absolutely incredible!",
+     "hash": "94b8e08f9795a321",
+     "seconds": 3.73
+    },
+    {
+     "file": "goal-machine/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "And it's in! Task complete!",
+     "hash": "bd7c3a431c9a91ed",
+     "seconds": 3.26
+    },
+    {
+     "file": "goal-machine/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Unbelievable! The crowd goes wild!",
+     "hash": "79765a5dbf0e928f",
+     "seconds": 3.83
+    },
+    {
+     "file": "goal-machine/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Full time! Victory!",
+     "hash": "322c2d1e17ef56e1",
+     "seconds": 3.52
+    },
+    {
+     "file": "goal-machine/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "گـــــل! تموم شد!",
+     "hash": "b9b9992fb546fe04",
+     "seconds": 4.2
+    },
+    {
+     "file": "goal-machine/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "چه پایانی! باورنکردنیه!",
+     "hash": "876d70bf7ad2a48b",
+     "seconds": 3.82
+    },
+    {
+     "file": "goal-machine/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "و توپ رفت تو! کار تموم شد!",
+     "hash": "8175bda09c02dd23",
+     "seconds": 2.63
+    },
+    {
+     "file": "goal-machine/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "باورنکردنیه! ورزشگاه منفجر شد!",
+     "hash": "31614e5bd1ed99cf",
+     "seconds": 4.42
+    },
+    {
+     "file": "goal-machine/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "سوت پایان! پیروزی!",
+     "hash": "485ab82084da7159",
+     "seconds": 2.92
+    },
+    {
+     "file": "goal-machine/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Sadachbia",
+     "text": "Timeout! The coach needs to decide!",
+     "hash": "71d9c7e233fcb5af",
+     "seconds": 2.12
+    },
+    {
+     "file": "goal-machine/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Sadachbia",
+     "text": "VAR check! Waiting for your call!",
+     "hash": "d71aa6f635ca4a54",
+     "seconds": 2.06
+    },
+    {
+     "file": "goal-machine/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Sadachbia",
+     "text": "The ball is in your court!",
+     "hash": "23d73acd850f10e7",
+     "seconds": 1.82
+    },
+    {
+     "file": "goal-machine/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Sadachbia",
+     "text": "Coach! Substitution needs approval!",
+     "hash": "c8a455991e5d651f",
+     "seconds": 1.95
+    },
+    {
+     "file": "goal-machine/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Sadachbia",
+     "text": "Penalty decision! Over to you, ref!",
+     "hash": "492044d470a39b2d",
+     "seconds": 2.07
+    },
+    {
+     "file": "goal-machine/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Sadachbia",
+     "text": "تایم‌اوت! مربی باید تصمیم بگیره!",
+     "hash": "5771070524d3d137",
+     "seconds": 2.34
+    },
+    {
+     "file": "goal-machine/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Sadachbia",
+     "text": "بررسی وی‌ای‌آر! منتظر نظر توییم!",
+     "hash": "e157edfffe903b05",
+     "seconds": 3.0
+    },
+    {
+     "file": "goal-machine/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Sadachbia",
+     "text": "توپ تو زمین توئه!",
+     "hash": "e1b55ab1ee4904e0",
+     "seconds": 1.33
+    },
+    {
+     "file": "goal-machine/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Sadachbia",
+     "text": "مربی! تعویض تأیید می‌خواد!",
+     "hash": "68f731780c839764",
+     "seconds": 2.21
+    },
+    {
+     "file": "goal-machine/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Sadachbia",
+     "text": "پنالتی! تصمیم با شماست، داور!",
+     "hash": "9b1989d01586bb5b",
+     "seconds": 2.51
+    }
+   ]
+  },
+  "captain-saltbeard": {
+   "name": "Captain Saltbeard",
+   "tagline": "A tipsy pirate who treats every merge like buried treasure.",
+   "states": {
+    "done": {
+     "voice": "Orus",
+     "style": "Say this like a cheerful, slightly tipsy, theatrical old pirate captain"
+    },
+    "permission": {
+     "voice": "Algenib",
+     "style": "Bellow this like a gruff pirate first mate shouting across a stormy deck"
+    }
+   },
+   "clips": [
+    {
+     "file": "captain-saltbeard/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Orus",
+     "text": "Arr! The deed be done!",
+     "hash": "f2ee32911d79398e",
+     "seconds": 2.75
+    },
+    {
+     "file": "captain-saltbeard/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Orus",
+     "text": "Hoist the colours, it's finished!",
+     "hash": "30aec3fac6e12a56",
+     "seconds": 2.76
+    },
+    {
+     "file": "captain-saltbeard/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Orus",
+     "text": "Yo ho! Another treasure for ye!",
+     "hash": "4feef643a5916742",
+     "seconds": 3.9
+    },
+    {
+     "file": "captain-saltbeard/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Orus",
+     "text": "The ship's in harbour, matey. All done.",
+     "hash": "32546829c6148bab",
+     "seconds": 3.99
+    },
+    {
+     "file": "captain-saltbeard/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Orus",
+     "text": "Shiver me timbers... it actually worked!",
+     "hash": "e6c5cdcfe039dc9a",
+     "seconds": 3.43
+    },
+    {
+     "file": "captain-saltbeard/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Orus",
+     "text": "آرر! کار تموم شد!",
+     "hash": "c3a168ba3d9324a3",
+     "seconds": 3.03
+    },
+    {
+     "file": "captain-saltbeard/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Orus",
+     "text": "پرچم رو بالا ببرید، تموم شد!",
+     "hash": "f607610a23b1e547",
+     "seconds": 3.6
+    },
+    {
+     "file": "captain-saltbeard/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Orus",
+     "text": "یو هو! یه گنج دیگه برای تو!",
+     "hash": "0df315516a005ae7",
+     "seconds": 3.63
+    },
+    {
+     "file": "captain-saltbeard/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Orus",
+     "text": "کشتی به بندر رسید، رفیق. تموم شد.",
+     "hash": "85d6b06a382bfed1",
+     "seconds": 4.54
+    },
+    {
+     "file": "captain-saltbeard/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Orus",
+     "text": "ای وای ریش من... واقعاً کار کرد!",
+     "hash": "aca07e2f84cdb85f",
+     "seconds": 4.15
+    },
+    {
+     "file": "captain-saltbeard/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "All hands! The captain needs ye!",
+     "hash": "cc4cfa088984f8a8",
+     "seconds": 3.25
+    },
+    {
+     "file": "captain-saltbeard/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Land ho! Shall we drop anchor or sail on?",
+     "hash": "811309fd64148a5d",
+     "seconds": 4.14
+    },
+    {
+     "file": "captain-saltbeard/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Ye must decide, matey, or walk the plank!",
+     "hash": "cfa1b96a1e457425",
+     "seconds": 3.55
+    },
+    {
+     "file": "captain-saltbeard/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Captain! Orders, if ye please!",
+     "hash": "111d2432d4726c47",
+     "seconds": 3.15
+    },
+    {
+     "file": "captain-saltbeard/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Algenib",
+     "text": "Arr, I be waitin' on yer word!",
+     "hash": "6b47f0e33e814496",
+     "seconds": 2.35
+    },
+    {
+     "file": "captain-saltbeard/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "همه روی عرشه! کاپیتان کارت داره!",
+     "hash": "8d5660f47153da49",
+     "seconds": 3.6
+    },
+    {
+     "file": "captain-saltbeard/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "خشکی دیده شد! لنگر بندازیم یا ادامه بدیم؟",
+     "hash": "e692aa4cb0848643",
+     "seconds": 4.94
+    },
+    {
+     "file": "captain-saltbeard/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "باید تصمیم بگیری رفیق، وگرنه می‌ری رو تخته!",
+     "hash": "76cd67c75610f889",
+     "seconds": 4.64
+    },
+    {
+     "file": "captain-saltbeard/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "کاپیتان! دستور بدید لطفاً!",
+     "hash": "4985e2b53ec4b96c",
+     "seconds": 3.57
+    },
+    {
+     "file": "captain-saltbeard/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Algenib",
+     "text": "آرر، منتظر حرف توام!",
+     "hash": "dfc9e83fe8a6f635",
+     "seconds": 2.87
+    }
+   ]
+  },
+  "master-oom": {
+   "name": "Master Oom",
+   "tagline": "An ancient space mystic who has seen ten thousand builds.",
+   "states": {
+    "done": {
+     "voice": "Gacrux",
+     "style": "Say this slowly and serenely, like an ancient, wise and mysterious mystic from a distant galaxy"
+    },
+    "permission": {
+     "voice": "Enceladus",
+     "style": "Whisper this mysteriously and gravely, like an old mystic sensing something important"
+    }
+   },
+   "clips": [
+    {
+     "file": "master-oom/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Gacrux",
+     "text": "The stars align. It is finished.",
+     "hash": "c164e45f40aae6a2",
+     "seconds": 4.79
+    },
+    {
+     "file": "master-oom/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Gacrux",
+     "text": "Balance has returned to the code.",
+     "hash": "42eb3ecfc9938c01",
+     "seconds": 4.75
+    },
+    {
+     "file": "master-oom/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Gacrux",
+     "text": "As foreseen... it is done.",
+     "hash": "d3e4826b736d24c1",
+     "seconds": 5.36
+    },
+    {
+     "file": "master-oom/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Gacrux",
+     "text": "The path was long. The path is complete.",
+     "hash": "479472e77e88ce97",
+     "seconds": 6.53
+    },
+    {
+     "file": "master-oom/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Gacrux",
+     "text": "Breathe, young one. Your work is done.",
+     "hash": "0493c94c7f3b5b2c",
+     "seconds": 5.96
+    },
+    {
+     "file": "master-oom/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Gacrux",
+     "text": "ستاره‌ها هم‌راستا شدند. تمام شد.",
+     "hash": "9f85406ffe3c14b3",
+     "seconds": 6.5
+    },
+    {
+     "file": "master-oom/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Gacrux",
+     "text": "تعادل به کد بازگشت.",
+     "hash": "bc870b8f2def5777",
+     "seconds": 5.24
+    },
+    {
+     "file": "master-oom/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Gacrux",
+     "text": "همان‌طور که پیش‌بینی شده بود... انجام شد.",
+     "hash": "d8c34fb3fdd26bfa",
+     "seconds": 6.44
+    },
+    {
+     "file": "master-oom/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Gacrux",
+     "text": "راه طولانی بود. راه به پایان رسید.",
+     "hash": "bf200c9de9fbb3bf",
+     "seconds": 6.99
+    },
+    {
+     "file": "master-oom/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Gacrux",
+     "text": "نفس بکش، جوان. کارت تمام شد.",
+     "hash": "3a4593903087f0f9",
+     "seconds": 6.24
+    },
+    {
+     "file": "master-oom/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Enceladus",
+     "text": "A choice awaits you, young one.",
+     "hash": "de34162133d9cc75",
+     "seconds": 3.03
+    },
+    {
+     "file": "master-oom/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Enceladus",
+     "text": "The future is clouded... only you can clear it.",
+     "hash": "2c103041ab9f6b34",
+     "seconds": 4.94
+    },
+    {
+     "file": "master-oom/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Enceladus",
+     "text": "I sense... hesitation. Decide.",
+     "hash": "3a1c3f4c3654a015",
+     "seconds": 8.61
+    },
+    {
+     "file": "master-oom/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Enceladus",
+     "text": "Two paths lie before us. Choose.",
+     "hash": "e02b12ddd776fbfe",
+     "seconds": 4.6
+    },
+    {
+     "file": "master-oom/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Enceladus",
+     "text": "I have patience. But not forever.",
+     "hash": "e76b20182f72cdad",
+     "seconds": 5.26
+    },
+    {
+     "file": "master-oom/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Enceladus",
+     "text": "انتخابی در انتظار توست، جوان.",
+     "hash": "8510b5f48a5c83fe",
+     "seconds": 5.09
+    },
+    {
+     "file": "master-oom/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Enceladus",
+     "text": "آینده مه‌آلود است... فقط تو می‌توانی روشنش کنی.",
+     "hash": "596b12843824c275",
+     "seconds": 6.21
+    },
+    {
+     "file": "master-oom/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Enceladus",
+     "text": "تردید را حس می‌کنم... تصمیم بگیر.",
+     "hash": "259f643b492fa8a6",
+     "seconds": 3.95
+    },
+    {
+     "file": "master-oom/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Enceladus",
+     "text": "دو راه پیش روی ماست. انتخاب کن.",
+     "hash": "a5b152cd45e1db12",
+     "seconds": 4.26
+    },
+    {
+     "file": "master-oom/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Enceladus",
+     "text": "صبر دارم. ولی نه تا ابد.",
+     "hash": "2c6e6d43724e88b0",
+     "seconds": 3.22
+    }
+   ]
+  },
+  "dr-actually": {
+   "name": "Dr. Actually",
+   "tagline": "A genius physicist who is never wrong, and makes sure you know it.",
+   "states": {
+    "done": {
+     "voice": "Iapetus",
+     "style": "Say this in a smug, precise, condescending know-it-all voice"
+    },
+    "permission": {
+     "voice": "Erinome",
+     "style": "Say this in an exasperated, pedantic, impatient know-it-all voice"
+    }
+   },
+   "clips": [
+    {
+     "file": "dr-actually/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Iapetus",
+     "text": "Done. Obviously.",
+     "hash": "6a1bdde64face712",
+     "seconds": 2.66
+    },
+    {
+     "file": "dr-actually/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Iapetus",
+     "text": "Finished. As I predicted, with ninety-nine percent confidence.",
+     "hash": "b16d978be89ac5b3",
+     "seconds": 5.6
+    },
+    {
+     "file": "dr-actually/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Iapetus",
+     "text": "Task complete. Try to keep up.",
+     "hash": "cb661f4a87ef6258",
+     "seconds": 2.8
+    },
+    {
+     "file": "dr-actually/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Iapetus",
+     "text": "Done. You may now applaud.",
+     "hash": "32f169a7c0e94c8e",
+     "seconds": 2.54
+    },
+    {
+     "file": "dr-actually/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Iapetus",
+     "text": "Technically, I finished four seconds ago.",
+     "hash": "c74c46735de156f3",
+     "seconds": 3.92
+    },
+    {
+     "file": "dr-actually/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Iapetus",
+     "text": "تموم شد. بدیهیه.",
+     "hash": "bd9aae79a7cffab9",
+     "seconds": 2.6
+    },
+    {
+     "file": "dr-actually/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Iapetus",
+     "text": "تموم شد. همون‌طور که با نود و نه درصد اطمینان پیش‌بینی کرده بودم.",
+     "hash": "b205d6f779d31d5a",
+     "seconds": 5.35
+    },
+    {
+     "file": "dr-actually/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Iapetus",
+     "text": "کار تموم شد. سعی کن عقب نمونی.",
+     "hash": "6012e37f20e39cb7",
+     "seconds": 3.21
+    },
+    {
+     "file": "dr-actually/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Iapetus",
+     "text": "تموم شد. حالا می‌تونی تشویق کنی.",
+     "hash": "71220d2fd7c7d584",
+     "seconds": 2.83
+    },
+    {
+     "file": "dr-actually/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Iapetus",
+     "text": "از نظر فنی، چهار ثانیه پیش تموم شد.",
+     "hash": "2df13e6440f6e3fa",
+     "seconds": 3.76
+    },
+    {
+     "file": "dr-actually/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Erinome",
+     "text": "Statistically, approving this is the rational choice.",
+     "hash": "a1827c7c119db8eb",
+     "seconds": 4.5
+    },
+    {
+     "file": "dr-actually/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Erinome",
+     "text": "I require your input. Try not to overthink it.",
+     "hash": "f74b2b26e39bec8d",
+     "seconds": 3.73
+    },
+    {
+     "file": "dr-actually/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Erinome",
+     "text": "Your approval, please. I'll wait. Reluctantly.",
+     "hash": "f34aae05835936a8",
+     "seconds": 4.59
+    },
+    {
+     "file": "dr-actually/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Erinome",
+     "text": "This decision is above my pay grade. Which is zero.",
+     "hash": "853ddae9ebd1619f",
+     "seconds": 4.97
+    },
+    {
+     "file": "dr-actually/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Erinome",
+     "text": "Actually, I need you to click yes.",
+     "hash": "2baab992182d2380",
+     "seconds": 3.09
+    },
+    {
+     "file": "dr-actually/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Erinome",
+     "text": "از نظر آماری، تأیید کردن منطقی‌ترین انتخابه.",
+     "hash": "70d22f09bdd0b705",
+     "seconds": 3.98
+    },
+    {
+     "file": "dr-actually/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Erinome",
+     "text": "به نظرت نیاز دارم. زیاد فکر نکن.",
+     "hash": "1f10df9fa8fadb0b",
+     "seconds": 3.8
+    },
+    {
+     "file": "dr-actually/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Erinome",
+     "text": "تأییدت لطفاً. صبر می‌کنم. با اکراه.",
+     "hash": "5337645dd3de94f8",
+     "seconds": 3.32
+    },
+    {
+     "file": "dr-actually/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Erinome",
+     "text": "این تصمیم از حقوق من بالاتره. که صفره.",
+     "hash": "76cb63053842b072",
+     "seconds": 5.15
+    },
+    {
+     "file": "dr-actually/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Erinome",
+     "text": "در واقع، لازمه روی بله بزنی.",
+     "hash": "4f1c339161d614c8",
+     "seconds": 2.83
+    }
+   ]
+  },
+  "unit-b33p": {
+   "name": "Unit B-33P",
+   "tagline": "An overly cheerful robot butler with a joy subroutine it cannot turn off.",
+   "states": {
+    "done": {
+     "voice": "Puck",
+     "style": "Say this like a very cheerful little robot, in a bright, slightly mechanical, staccato voice"
+    },
+    "permission": {
+     "voice": "Kore",
+     "style": "Say this like an alarmed little robot raising an alert, in a fast, slightly mechanical voice"
+    }
+   },
+   "clips": [
+    {
+     "file": "unit-b33p/done-en-01.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Task status: complete. Joy levels rising.",
+     "hash": "ce5405f41cf9a1de",
+     "seconds": 3.4
+    },
+    {
+     "file": "unit-b33p/done-en-02.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Beep boop! Mission accomplished!",
+     "hash": "f38fd542bd0c954b",
+     "seconds": 2.58
+    },
+    {
+     "file": "unit-b33p/done-en-03.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Processing complete. You are welcome, human.",
+     "hash": "c1d77ad02e921014",
+     "seconds": 3.62
+    },
+    {
+     "file": "unit-b33p/done-en-04.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "Done! Initiating victory dance.",
+     "hash": "54519824466d4ef1",
+     "seconds": 2.76
+    },
+    {
+     "file": "unit-b33p/done-en-05.mp3",
+     "state": "done",
+     "lang": "en",
+     "voice": "Puck",
+     "text": "All systems green. I am very proud.",
+     "hash": "d992247a37aefd95",
+     "seconds": 3.33
+    },
+    {
+     "file": "unit-b33p/done-fa-01.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "وضعیت کار: تکمیل شد. سطح شادی در حال افزایش.",
+     "hash": "e917ffadbec05319",
+     "seconds": 6.62
+    },
+    {
+     "file": "unit-b33p/done-fa-02.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "بیپ بوپ! مأموریت انجام شد!",
+     "hash": "4135fc17d515058e",
+     "seconds": 3.36
+    },
+    {
+     "file": "unit-b33p/done-fa-03.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "پردازش تموم شد. خواهش می‌کنم، انسان.",
+     "hash": "638b13dd1c54d21b",
+     "seconds": 3.93
+    },
+    {
+     "file": "unit-b33p/done-fa-04.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "تموم شد! شروع رقص پیروزی.",
+     "hash": "fcae9640365fab3b",
+     "seconds": 3.64
+    },
+    {
+     "file": "unit-b33p/done-fa-05.mp3",
+     "state": "done",
+     "lang": "fa",
+     "voice": "Puck",
+     "text": "همه‌ی سیستم‌ها سبز. خیلی افتخار می‌کنم.",
+     "hash": "04aa70d67b4a5652",
+     "seconds": 4.19
+    },
+    {
+     "file": "unit-b33p/permission-en-01.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Warning! Human input required! Beep!",
+     "hash": "590525d98371b26d",
+     "seconds": 3.21
+    },
+    {
+     "file": "unit-b33p/permission-en-02.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Error four oh one: approval not found.",
+     "hash": "f0768a218ace424f",
+     "seconds": 2.88
+    },
+    {
+     "file": "unit-b33p/permission-en-03.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Alert! Alert! Please press a button!",
+     "hash": "0c6dee56aa9cedf3",
+     "seconds": 2.44
+    },
+    {
+     "file": "unit-b33p/permission-en-04.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Requesting authorization. Please, human.",
+     "hash": "7e7d486c51bbee5e",
+     "seconds": 2.77
+    },
+    {
+     "file": "unit-b33p/permission-en-05.mp3",
+     "state": "permission",
+     "lang": "en",
+     "voice": "Kore",
+     "text": "Waiting for human... still waiting... beep.",
+     "hash": "79dff2d0a6008f60",
+     "seconds": 2.84
+    },
+    {
+     "file": "unit-b33p/permission-fa-01.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "هشدار! ورودی انسان لازمه! بیپ!",
+     "hash": "acc0ffc88304dbfb",
+     "seconds": 2.68
+    },
+    {
+     "file": "unit-b33p/permission-fa-02.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "خطای چهارصد و یک: تأیید پیدا نشد.",
+     "hash": "4cb0f5af5d2e98b6",
+     "seconds": 3.95
+    },
+    {
+     "file": "unit-b33p/permission-fa-03.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "هشدار! هشدار! لطفاً یه دکمه رو بزن!",
+     "hash": "9ca5439f6e1b3d99",
+     "seconds": 3.51
+    },
+    {
+     "file": "unit-b33p/permission-fa-04.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "درخواست مجوز. لطفاً، انسان.",
+     "hash": "5b15a9033e46f26d",
+     "seconds": 3.13
+    },
+    {
+     "file": "unit-b33p/permission-fa-05.mp3",
+     "state": "permission",
+     "lang": "fa",
+     "voice": "Kore",
+     "text": "منتظر انسان... هنوز منتظر... بیپ.",
+     "hash": "cf46fc76bc2f7251",
+     "seconds": 2.46
+    }
+   ]
+  }
+ }
+}

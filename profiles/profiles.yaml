@@ -1,0 +1,358 @@
+# Agent Chatter cast.
+#
+# Each profile is a character with one voice per state. A state is a moment in a
+# Claude Code session that plays a clip:
+#   done        Claude finished its turn (Stop hook)
+#   permission  Claude is waiting for your approval (Notification hook, permission_prompt)
+#
+# `style` is sent to the TTS model in front of each line as a delivery instruction.
+# It shapes the tone and is not read aloud. Keep each line short: about 1-3 seconds.
+#
+# Run `python tools/generate.py` after editing. Only new or changed lines are sent
+# to the TTS service; everything else is reused from sounds/.
+
+tts:
+  model: gemini-2.5-flash-preview-tts
+  # Any endpoint that speaks the OpenAI /audio/speech format and serves Gemini voices.
+  # Override with AGENT_CHATTER_TTS_BASE_URL and AGENT_CHATTER_TTS_API_KEY.
+  base_url: https://api.gapgpt.app/v1
+  api_key_env: GAPGPT_API_KEY
+
+languages:
+  en: English
+  fa: Farsi
+
+profiles:
+
+  default:
+    name: Default
+    tagline: Plain and polite. The one you can leave on in an open-plan office.
+    states:
+      done:
+        voice: Charon
+        style: "Say this in a relaxed, satisfied, warm voice: "
+        lines:
+          en:
+            - Done! Take a look.
+            - All finished. Your move.
+            - That's done... Over to you.
+            - Finished! That went well.
+            - Job done, boss.
+          fa:
+            - تموم شد! یه نگاه بنداز.
+            - همه‌ش آماده‌ست. نوبت توئه.
+            - کار تموم شد... حالا با تو.
+            - تموم شد! خوب پیش رفت.
+            - کار انجام شد، رئیس.
+      permission:
+        voice: Kore
+        style: "Say this urgently but friendly, like you need attention right now: "
+        lines:
+          en:
+            - Hey! I need your OK.
+            - Quick decision, please.
+            - Permission needed... Can I go ahead?
+            - I'm stuck. I need you for a second.
+            - Hello? Waiting for your approval.
+          fa:
+            - هی! تأییدت رو لازم دارم.
+            - یه تصمیم سریع، لطفاً.
+            - اجازه لازمه... می‌تونم ادامه بدم؟
+            - گیر کردم. یه لحظه بیا.
+            - الو؟ منتظر تأییدتم.
+
+  drama-llama:
+    name: Drama Llama
+    tagline: Every finished task is an epic movie trailer.
+    states:
+      done:
+        voice: Algenib
+        style: "Say this slowly and dramatically, like an epic movie trailer narrator: "
+        lines:
+          en:
+            - Mission... complete.
+            - Against all odds... it is done.
+            - The code has spoken.
+            - Victory... is yours.
+            - And so... the task was finished.
+          fa:
+            - مأموریت... انجام شد.
+            - برخلاف همه‌ی پیش‌بینی‌ها... تموم شد.
+            - کد حرفش رو زد.
+            - پیروزی... مال توئه.
+            - و این‌گونه... کار به پایان رسید.
+      permission:
+        voice: Fenrir
+        style: "Shout this urgently, like a soldier reporting to a commander on a battlefield: "
+        lines:
+          en:
+            - Commander! Your orders are required!
+            - Halt! Only you can authorize this.
+            - We await your command!
+            - The fate of this build... rests with you.
+            - Red alert! Approval needed!
+          fa:
+            - فرمانده! به دستور شما نیازه!
+            - ایست! فقط تو می‌تونی اجازه بدی.
+            - منتظر فرمان شماییم!
+            - سرنوشت این بیلد... دست توئه.
+            - وضعیت قرمز! تأیید لازمه!
+
+  captain-sarcasm:
+    name: Captain Sarcasm
+    tagline: Deeply unimpressed by everything, including you.
+    states:
+      done:
+        voice: Zubenelgenubi
+        style: "Say this in a dry, bored, sarcastic deadpan voice: "
+        lines:
+          en:
+            - Oh look, I finished. Shocking.
+            - Done. You're welcome.
+            - Finished. Try to contain your excitement.
+            - Ta-da. I guess.
+            - All done. Again. As always.
+          fa:
+            - اِ، تموم شد. چه عجب.
+            - تموم شد. خواهش می‌کنم.
+            - تموم شد. زیاد ذوق نکن.
+            - تادا. فکر کنم.
+            - تموم شد. باز هم. مثل همیشه.
+      permission:
+        voice: Pulcherrima
+        style: "Say this in an impatient, sarcastic, slightly annoyed voice: "
+        lines:
+          en:
+            - Sorry to interrupt your coffee... I need you.
+            - Hello? Anyone home? Approval?
+            - I'd do it myself, but apparently I need permission.
+            - Just click the button. Please.
+            - Still waiting... no pressure.
+          fa:
+            - ببخشید چاییت رو قطع کردم... کارت دارم.
+            - الو؟ کسی خونه‌ست؟ تأیید؟
+            - خودم انجامش می‌دادم، ولی ظاهراً اجازه لازمه.
+            - فقط اون دکمه رو بزن. لطفاً.
+            - هنوز منتظرم... عجله‌ای نیست.
+
+  khaleh-jan:
+    name: Khaleh Jan
+    tagline: Your loving auntie. Proud of you, worried you haven't eaten.
+    states:
+      done:
+        voice: Sulafat
+        style: "Say this like a loving, proud, affectionate auntie talking to her favourite nephew: "
+        lines:
+          en:
+            - Done, my dear! Come and see!
+            - All finished, sweetheart!
+            - Look what I made for you!
+            - Done! Now go eat something.
+            - Finished! I'm so proud of you.
+          fa:
+            - تموم شد عزیزم! بیا ببین!
+            - همه‌ش تموم شد قربونت برم!
+            - ببین چی برات درست کردم!
+            - تموم شد! حالا برو یه چیزی بخور.
+            - تموم شد! بهت افتخار می‌کنم.
+      permission:
+        voice: Leda
+        style: "Say this like a sweet but slightly impatient auntie calling from the kitchen: "
+        lines:
+          en:
+            - Azizam, I need your permission!
+            - Darling, can I go ahead?
+            - Come here a second, my love!
+            - Just say yes, sweetie.
+            - I'm waiting, dear... take your time... but hurry.
+          fa:
+            - عزیزم، اجازه‌ت رو لازم دارم!
+            - جانم، می‌تونم ادامه بدم؟
+            - یه لحظه بیا اینجا قربونت برم!
+            - فقط بگو آره، عزیز دلم.
+            - منتظرم عزیزم... عجله نکن... ولی زود بیا.
+
+  goal-machine:
+    name: Goal Machine
+    tagline: A football commentator who has lost all control.
+    states:
+      done:
+        voice: Puck
+        style: "Shout this ecstatically, like a football commentator after a last-minute winning goal: "
+        lines:
+          en:
+            - GOOOAL! It's done!
+            - What a finish! Absolutely incredible!
+            - And it's in! Task complete!
+            - Unbelievable! The crowd goes wild!
+            - Full time! Victory!
+          fa:
+            - گـــــل! تموم شد!
+            - چه پایانی! باورنکردنیه!
+            - و توپ رفت تو! کار تموم شد!
+            - باورنکردنیه! ورزشگاه منفجر شد!
+            - سوت پایان! پیروزی!
+      permission:
+        voice: Sadachbia
+        style: "Say this excitedly and fast, like a football commentator at a tense moment: "
+        lines:
+          en:
+            - Timeout! The coach needs to decide!
+            - VAR check! Waiting for your call!
+            - The ball is in your court!
+            - Coach! Substitution needs approval!
+            - Penalty decision! Over to you, ref!
+          fa:
+            - تایم‌اوت! مربی باید تصمیم بگیره!
+            - بررسی وی‌ای‌آر! منتظر نظر توییم!
+            - توپ تو زمین توئه!
+            - مربی! تعویض تأیید می‌خواد!
+            - پنالتی! تصمیم با شماست، داور!
+
+  captain-saltbeard:
+    name: Captain Saltbeard
+    tagline: A tipsy pirate who treats every merge like buried treasure.
+    states:
+      done:
+        voice: Orus
+        style: "Say this like a cheerful, slightly tipsy, theatrical old pirate captain: "
+        lines:
+          en:
+            - Arr! The deed be done!
+            - Hoist the colours, it's finished!
+            - Yo ho! Another treasure for ye!
+            - The ship's in harbour, matey. All done.
+            - Shiver me timbers... it actually worked!
+          fa:
+            - آرر! کار تموم شد!
+            - پرچم رو بالا ببرید، تموم شد!
+            - یو هو! یه گنج دیگه برای تو!
+            - کشتی به بندر رسید، رفیق. تموم شد.
+            - ای وای ریش من... واقعاً کار کرد!
+      permission:
+        voice: Algenib
+        style: "Bellow this like a gruff pirate first mate shouting across a stormy deck: "
+        lines:
+          en:
+            - All hands! The captain needs ye!
+            - Land ho! Shall we drop anchor or sail on?
+            - Ye must decide, matey, or walk the plank!
+            - Captain! Orders, if ye please!
+            - Arr, I be waitin' on yer word!
+          fa:
+            - همه روی عرشه! کاپیتان کارت داره!
+            - خشکی دیده شد! لنگر بندازیم یا ادامه بدیم؟
+            - باید تصمیم بگیری رفیق، وگرنه می‌ری رو تخته!
+            - کاپیتان! دستور بدید لطفاً!
+            - آرر، منتظر حرف توام!
+
+  master-oom:
+    name: Master Oom
+    tagline: An ancient space mystic who has seen ten thousand builds.
+    states:
+      done:
+        voice: Gacrux
+        style: "Say this slowly and serenely, like an ancient, wise and mysterious mystic from a distant galaxy: "
+        lines:
+          en:
+            - The stars align. It is finished.
+            - Balance has returned to the code.
+            - As foreseen... it is done.
+            - The path was long. The path is complete.
+            - Breathe, young one. Your work is done.
+          fa:
+            - ستاره‌ها هم‌راستا شدند. تمام شد.
+            - تعادل به کد بازگشت.
+            - همان‌طور که پیش‌بینی شده بود... انجام شد.
+            - راه طولانی بود. راه به پایان رسید.
+            - نفس بکش، جوان. کارت تمام شد.
+      permission:
+        voice: Enceladus
+        style: "Whisper this mysteriously and gravely, like an old mystic sensing something important: "
+        lines:
+          en:
+            - A choice awaits you, young one.
+            - The future is clouded... only you can clear it.
+            - I sense... hesitation. Decide.
+            - Two paths lie before us. Choose.
+            - I have patience. But not forever.
+          fa:
+            - انتخابی در انتظار توست، جوان.
+            - آینده مه‌آلود است... فقط تو می‌توانی روشنش کنی.
+            - تردید را حس می‌کنم... تصمیم بگیر.
+            - دو راه پیش روی ماست. انتخاب کن.
+            - صبر دارم. ولی نه تا ابد.
+
+  dr-actually:
+    name: Dr. Actually
+    tagline: A genius physicist who is never wrong, and makes sure you know it.
+    states:
+      done:
+        voice: Iapetus
+        style: "Say this in a smug, precise, condescending know-it-all voice: "
+        lines:
+          en:
+            - Done. Obviously.
+            - Finished. As I predicted, with ninety-nine percent confidence.
+            - Task complete. Try to keep up.
+            - Done. You may now applaud.
+            - Technically, I finished four seconds ago.
+          fa:
+            - تموم شد. بدیهیه.
+            - تموم شد. همون‌طور که با نود و نه درصد اطمینان پیش‌بینی کرده بودم.
+            - کار تموم شد. سعی کن عقب نمونی.
+            - تموم شد. حالا می‌تونی تشویق کنی.
+            - از نظر فنی، چهار ثانیه پیش تموم شد.
+      permission:
+        voice: Erinome
+        style: "Say this in an exasperated, pedantic, impatient know-it-all voice: "
+        lines:
+          en:
+            - Statistically, approving this is the rational choice.
+            - I require your input. Try not to overthink it.
+            - Your approval, please. I'll wait. Reluctantly.
+            - This decision is above my pay grade. Which is zero.
+            - Actually, I need you to click yes.
+          fa:
+            - از نظر آماری، تأیید کردن منطقی‌ترین انتخابه.
+            - به نظرت نیاز دارم. زیاد فکر نکن.
+            - تأییدت لطفاً. صبر می‌کنم. با اکراه.
+            - این تصمیم از حقوق من بالاتره. که صفره.
+            - در واقع، لازمه روی بله بزنی.
+
+  unit-b33p:
+    name: Unit B-33P
+    tagline: An overly cheerful robot butler with a joy subroutine it cannot turn off.
+    states:
+      done:
+        voice: Puck
+        style: "Say this like a very cheerful little robot, in a bright, slightly mechanical, staccato voice: "
+        lines:
+          en:
+            - "Task status: complete. Joy levels rising."
+            - Beep boop! Mission accomplished!
+            - Processing complete. You are welcome, human.
+            - Done! Initiating victory dance.
+            - All systems green. I am very proud.
+          fa:
+            - "وضعیت کار: تکمیل شد. سطح شادی در حال افزایش."
+            - بیپ بوپ! مأموریت انجام شد!
+            - پردازش تموم شد. خواهش می‌کنم، انسان.
+            - تموم شد! شروع رقص پیروزی.
+            - همه‌ی سیستم‌ها سبز. خیلی افتخار می‌کنم.
+      permission:
+        voice: Kore
+        style: "Say this like an alarmed little robot raising an alert, in a fast, slightly mechanical voice: "
+        lines:
+          en:
+            - Warning! Human input required! Beep!
+            - "Error four oh one: approval not found."
+            - Alert! Alert! Please press a button!
+            - Requesting authorization. Please, human.
+            - Waiting for human... still waiting... beep.
+          fa:
+            - هشدار! ورودی انسان لازمه! بیپ!
+            - "خطای چهارصد و یک: تأیید پیدا نشد."
+            - هشدار! هشدار! لطفاً یه دکمه رو بزن!
+            - درخواست مجوز. لطفاً، انسان.
+            - منتظر انسان... هنوز منتظر... بیپ.

@@ -1,0 +1,33 @@
+name: Something does not work
+description: No sound, an install problem, or a wrong clip
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 / macOS 15 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: pwsh
+    attributes:
+      label: Output of `pwsh --version`
+    validations:
+      required: true
+  - type: input
+    id: player
+    attributes:
+      label: Audio player you have
+      placeholder: ffplay / afplay / mpg123 / mpv / none
+  - type: textarea
+    id: chatter
+    attributes:
+      label: Output of `pwsh ~/.claude/agent-chatter/chatter.ps1`
+      render: text

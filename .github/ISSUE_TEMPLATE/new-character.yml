@@ -1,0 +1,39 @@
+name: New character idea
+description: Suggest a character for the cast
+labels: [character]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Characters must be original: parody a type (a tipsy pirate, a cryptic mystic), never a specific
+        film, show, actor or real person.
+  - type: input
+    id: name
+    attributes:
+      label: Name and one-line personality
+      placeholder: "Grumpy Wizard: has been casting spells since before your framework existed"
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: What they say when Claude is done (a few examples)
+    validations:
+      required: true
+  - type: textarea
+    id: permission
+    attributes:
+      label: What they say when Claude needs your approval (a few examples)
+    validations:
+      required: true
+  - type: input
+    id: voices
+    attributes:
+      label: Voice ideas (optional)
+      description: Any of the 30 Gemini voices, see docs/create-a-character.md
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Recording
+      options:
+        - label: I can record it myself and open a pull request

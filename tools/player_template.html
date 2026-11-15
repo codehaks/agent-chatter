@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Chatter</title>
+<meta name="description" content="Meet the cast: voiced characters that speak up when Claude Code finishes or needs you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b4fd8'/%3E%3Cpath d='M8 11h16v9H14l-4 4v-4H8z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e1da;
+    --done: #2f7d5b; --done-soft: #e3f1ea; --perm: #b4532a; --perm-soft: #f8e7de;
+    --accent: #3b4fd8; --accent-soft: #e6e9fc; --playing: #fff4c2; --star: #d9a400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9a9aa2; --line: #34343a;
+      --done: #5cc497; --done-soft: #1f3a2e; --perm: #f08a5d; --perm-soft: #42281c;
+      --accent: #8d9bff; --accent-soft: #262b4d; --playing: #4a4220; --star: #f2c94c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17171a; --card: #222226; --ink: #ececef; --muted: #9a9aa2; --line: #34343a;
+    --done: #5cc497; --done-soft: #1f3a2e; --perm: #f08a5d; --perm-soft: #42281c;
+    --accent: #8d9bff; --accent-soft: #262b4d; --playing: #4a4220; --star: #f2c94c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 "Segoe UI", Tahoma, system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { margin-bottom: 24px; }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0; max-width: 720px; }
+  .sub a { color: var(--accent); }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--card);
+           color: var(--ink); border-radius: 8px; padding: 6px 12px; }
+  button:hover { border-color: var(--muted); }
+  .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 16px; }
+  .tab { text-align: left; padding: 10px 12px; border-radius: 10px; }
+  .tab strong { display: block; font-size: 16px; }
+  .tab span { color: var(--muted); font-size: 13px; }
+  .tab[aria-selected="true"] { border: 2px solid var(--accent); background: var(--accent-soft); padding: 9px 11px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: none; border-radius: 0; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  button.stop { border-color: var(--perm); color: var(--perm); }
+  .cmd { margin-left: auto; font: 13px Consolas, "Cascadia Mono", monospace; color: var(--muted);
+         background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 12px; }
+  .head h2 { margin: 0; font-size: 19px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .done .tag { background: var(--done-soft); color: var(--done); }
+  .permission .tag { background: var(--perm-soft); color: var(--perm); }
+  .head .meta { color: var(--muted); font-size: 13px; }
+  .head .actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+  .grid { display: grid; grid-template-columns: 36px repeat(var(--langs), 1fr); gap: 6px 12px; }
+  .colhead { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 0 4px; }
+  .num { color: var(--muted); align-self: center; text-align: center; font-variant-numeric: tabular-nums; }
+  .clip { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .clip.playing { background: var(--playing); }
+  .clip .play { width: 34px; height: 34px; padding: 0; border-radius: 50%; flex: none; font-size: 13px; }
+  .done .clip .play { color: var(--done); }
+  .permission .clip .play { color: var(--perm); }
+  .clip .text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .clip .rtl { direction: rtl; text-align: right; font-size: 17px; }
+  .clip .dur { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+  .clip .star { border: none; background: none; padding: 2px 4px; font-size: 18px; color: var(--line); flex: none; }
+  .clip .star.on { color: var(--star); }
+  footer { color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .num, .colhead { display: none; }
+    .head .actions, .cmd { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Agent Chatter</h1>
+    <p class="sub">Your coding agents finally say something. Pick a character, press play, and hear what
+      Claude Code will say when it finishes a task or needs your approval.
+      <a href="__REPO_URL__">Install it from GitHub</a>.</p>
+  </header>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <div class="toolbar">
+    <button data-act="hook" data-state="done">Simulate "done"</button>
+    <button data-act="hook" data-state="permission">Simulate "needs approval"</button>
+    <span class="seg" id="lang"></span>
+    <button data-act="starred">Play starred</button>
+    <button class="stop" data-act="stop">Stop</button>
+    <code class="cmd" id="cmd" title="Type this in Claude Code"></code>
+  </div>
+
+  <div id="sections"></div>
+
+  <footer>Voices generated with Google Gemini TTS. Clips are CC0, code is MIT.
+    <a href="__REPO_URL__">Source, install guide and your own profiles</a>.</footer>
+</main>
+
+<script>
+const CATALOG = __DATA__;
+const LABEL = { done: ["Done", "Claude finished its turn"], permission: ["Needs approval", "Claude is waiting for you"] };
+const RTL = new Set(["fa", "ar", "he", "ur"]);
+const LANGS = Object.keys(CATALOG.languages);
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+let stars = new Set(store.get("ac-stars", []));
+let current = store.get("ac-profile", Object.keys(CATALOG.profiles)[0]);
+if (!CATALOG.profiles[current]) current = Object.keys(CATALOG.profiles)[0];
+let lang = store.get("ac-lang", "mix");
+if (lang !== "mix" && !LANGS.includes(lang)) lang = "mix";
+
+const audio = new Audio();
+let token = 0;
+const mark = f => document.querySelectorAll(".clip").forEach(el => el.classList.toggle("playing", el.dataset.file === f));
+function stop() { token++; audio.pause(); mark(null); }
+function playList(files) {
+  stop();
+  const my = token, q = files.slice();
+  const next = () => {
+    if (my !== token) return;
+    const f = q.shift();
+    if (!f) return mark(null);
+    mark(f);
+    audio.src = "../sounds/" + f.split("/").map(encodeURIComponent).join("/");
+    audio.onended = () => { mark(null); setTimeout(next, 700); };
+    audio.play().catch(() => mark(null));
+  };
+  next();
+}
+const clips = () => CATALOG.profiles[current].clips;
+
+function clipEl(c) {
+  const d = document.createElement("div");
+  d.className = "clip"; d.dataset.file = c.file;
+  d.innerHTML = `<button class="play" title="Play" aria-label="Play">&#9654;</button><div class="text"></div>
+    <span class="dur">${c.seconds.toFixed(1)} s</span>
+    <button class="star${stars.has(c.file) ? " on" : ""}" title="Star" aria-label="Star">&#9733;</button>`;
+  const t = d.querySelector(".text");
+  t.textContent = c.text;
+  if (RTL.has(c.lang)) { t.classList.add("rtl"); t.lang = c.lang; }
+  d.querySelector(".play").onclick = () => playList([c.file]);
+  d.querySelector(".star").onclick = e => {
+    stars.has(c.file) ? stars.delete(c.file) : stars.add(c.file);
+    e.currentTarget.classList.toggle("on"); store.set("ac-stars", [...stars]);
+  };
+  return d;
+}
+
+function renderTabs() {
+  const t = document.getElementById("tabs");
+  t.innerHTML = "";
+  for (const [id, p] of Object.entries(CATALOG.profiles)) {
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", id === current);
+    b.innerHTML = "<strong></strong><span></span>";
+    b.querySelector("strong").textContent = p.name;
+    b.querySelector("span").textContent = p.tagline;
+    b.onclick = () => { current = id; store.set("ac-profile", id); stop(); renderAll(); };
+    t.append(b);
+  }
+}
+function renderLang() {
+  const seg = document.getElementById("lang");
+  seg.innerHTML = "";
+  for (const l of [...LANGS, "mix"]) {
+    const b = document.createElement("button");
+    b.textContent = l === "mix" ? "Mix" : l.toUpperCase();
+    b.title = l === "mix" ? "All languages" : CATALOG.languages[l];
+    b.setAttribute("aria-pressed", l === lang);
+    b.onclick = () => { lang = l; store.set("ac-lang", l); renderLang(); };
+    seg.append(b);
+  }
+  document.getElementById("cmd").textContent = `/chatter ${current} ${lang}`;
+}
+function renderSections() {
+  const root = document.getElementById("sections");
+  root.innerHTML = "";
+  const p = CATALOG.profiles[current];
+  for (const state of ["done", "permission"]) {
+    const info = p.states[state];
+    const s = document.createElement("section");
+    s.className = state;
+    s.innerHTML = `<div class="head"><h2>${LABEL[state][0]}</h2><span class="tag">${LABEL[state][1]}</span>
+      <span class="meta"></span><div class="actions"></div></div>
+      <div class="grid" style="--langs:${LANGS.length}"><div></div></div>`;
+    s.querySelector(".meta").textContent = `Voice: ${info.voice}. Direction: "${info.style}"`;
+    const actions = s.querySelector(".actions");
+    const byLang = Object.fromEntries(LANGS.map(l => [l, p.clips.filter(c => c.state === state && c.lang === l)]));
+    for (const l of LANGS) {
+      const b = document.createElement("button");
+      b.textContent = `All ${CATALOG.languages[l]}`;
+      b.onclick = () => playList(byLang[l].map(c => c.file));
+      actions.append(b);
+    }
+    const g = s.querySelector(".grid");
+    for (const l of LANGS) {
+      const h = document.createElement("div"); h.className = "colhead"; h.textContent = CATALOG.languages[l]; g.append(h);
+    }
+    const rows = Math.max(...LANGS.map(l => byLang[l].length));
+    for (let i = 0; i < rows; i++) {
+      const n = document.createElement("div"); n.className = "num"; n.textContent = i + 1; g.append(n);
+      for (const l of LANGS) g.append(byLang[l][i] ? clipEl(byLang[l][i]) : document.createElement("div"));
+    }
+    root.append(s);
+  }
+}
+function renderAll() { renderTabs(); renderLang(); renderSections(); }
+
+document.querySelector(".toolbar").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  if (b.dataset.act === "stop") stop();
+  if (b.dataset.act === "starred") playList(clips().filter(c => stars.has(c.file)).map(c => c.file));
+  if (b.dataset.act === "hook") {
+    const pool = clips().filter(c => c.state === b.dataset.state && (lang === "mix" || c.lang === lang));
+    if (pool.length) playList([pool[Math.floor(Math.random() * pool.length)].file]);
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
