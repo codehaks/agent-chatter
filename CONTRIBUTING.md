@@ -4,8 +4,9 @@ Thanks for wanting to make your agents chattier. Three kinds of help are most we
 
 1. **New characters.** The fun part. See [docs/create-a-character.md](docs/create-a-character.md).
 2. **New languages** for the existing cast.
-3. **macOS and Linux reports.** The scripts are written to be cross-platform but have only been tested
-   on Windows. An issue that says "works on macOS 15 with afplay" is a real contribution.
+3. **macOS and Linux reports.** CI installs, switches and uninstalls on Windows, macOS and Linux, but
+   sound playback has only been heard on Windows. An issue that says "works on macOS 15 with afplay"
+   is a real contribution.
 
 ## Ground rules for characters
 
@@ -23,6 +24,7 @@ Thanks for wanting to make your agents chattier. Three kinds of help are most we
 pip install -r requirements.txt
 python tools/generate.py --check            # all clips present and matching their lines
 python tools/build_player.py                # player/index.html includes your character
+python tools/build_images.py                # the README cast card includes your character
 pwsh tests/test-install.ps1 -SkipAudio      # install, switch and uninstall still work
 Invoke-ScriptAnalyzer -Path . -Recurse      # if you changed a .ps1 file
 ```

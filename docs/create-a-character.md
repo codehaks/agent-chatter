@@ -81,6 +81,7 @@ python tools/generate.py --dry-run                 # what would be recorded
 python tools/generate.py --profile grumpy-wizard   # record it
 python tools/generate.py --check                   # everything present and up to date?
 python tools/build_player.py                       # refresh the browser player
+python tools/build_images.py                       # refresh the README cast card
 ```
 
 The generator records a line again only when its text, voice, direction or model changes, so you can

@@ -24,6 +24,10 @@ jobs:
         run: |
           python tools/build_player.py
           git diff --exit-code -- player/index.html
+      - name: README images are current
+        run: |
+          python tools/build_images.py
+          git diff --exit-code -- docs/images
 
   scripts:
     name: Scripts on ${{ matrix.os }}

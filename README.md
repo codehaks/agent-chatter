@@ -1,61 +1,74 @@
-<h1 align="center">Agent Chatter</h1>
-
-<p align="center"><strong>Your coding agents finally say something.</strong></p>
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Agent Chatter: speech bubbles from the cast, such as 'Arr! The deed be done!' and 'Error four oh one: approval not found.'" width="100%">
+</p>
 
 <p align="center">
-A cast of voiced characters for <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a>.
+  <a href="https://github.com/codehaks/agent-chatter/actions/workflows/ci.yml"><img src="https://github.com/codehaks/agent-chatter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-hooks-8d9bff" alt="Claude Code hooks">
+  <img src="https://img.shields.io/badge/PowerShell-7-5391FE" alt="PowerShell 7">
+  <img src="https://img.shields.io/badge/clips-180%20%C2%B7%20EN%20%2B%20FA-5cc497" alt="180 clips, English and Farsi">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code: MIT"></a>
+  <a href="LICENSE-AUDIO.md"><img src="https://img.shields.io/badge/audio-CC0-lightgrey" alt="Audio: CC0"></a>
+</p>
+
+<p align="center">
+A cast of voiced characters for <a href="https://code.claude.com/docs/en/overview">Claude Code</a>.<br>
 When Claude finishes a task, a pirate cheers. When it needs your approval, your auntie calls you from the kitchen.
 </p>
 
 <p align="center">
-<a href="https://codehaks.github.io/agent-chatter/player/">Listen to the cast</a> ·
-<a href="#install">Install</a> ·
-<a href="#the-cast">The cast</a> ·
-<a href="docs/create-a-character.md">Make your own character</a>
+  <a href="https://codehaks.github.io/agent-chatter/player/"><b>▶ Listen to the cast</b></a> ·
+  <a href="#install">Install</a> ·
+  <a href="#the-cast">The cast</a> ·
+  <a href="#use">Use</a> ·
+  <a href="docs/create-a-character.md">Make your own character</a>
 </p>
-
-<p align="center"><img src="docs/images/player.png" alt="The Agent Chatter player: nine character tabs, with English and Farsi clips side by side" width="720"></p>
 
 ---
 
 ## Why
 
-You start Claude Code on a task, switch to another window, and forget about it. Ten minutes later you find
-it has been waiting for a "yes" the whole time. Or it finished long ago.
+You start Claude Code on a task, switch to another window, and forget about it. Ten minutes later you
+find it has been waiting for a "yes" the whole time. Or it finished long ago.
 
 Agent Chatter plays a short spoken line at the two moments that need you:
 
-| Moment | Claude Code event | Example (Captain Saltbeard) |
+| Moment | Claude Code event | Captain Saltbeard says |
 |---|---|---|
-| Claude finished its turn | `Stop` | "Arr! The deed be done!" |
-| Claude is waiting for your approval | `Notification` (`permission_prompt`) | "All hands! The captain needs ye!" |
+| Claude finished its turn | `Stop` | *"Arr! The deed be done!"* |
+| Claude is waiting for your approval | `Notification` (`permission_prompt`) | *"All hands! The captain needs ye!"* |
 
-Two different voices, so you know which one it is before the sentence ends. Five lines per moment, picked
-at random, so it stays fun on the fiftieth time.
+Each moment has its own voice, so you know which one it is before the sentence ends. Each has five
+lines, picked at random, so it is still fun the fiftieth time.
 
 ## The cast
 
-Nine characters, each in English and Farsi. 180 clips in all, 1 to 9 seconds each.
-[Hear them all in the browser](https://codehaks.github.io/agent-chatter/player/) before you install.
+Nine original characters, each in **English and Farsi**: 180 clips of 1 to 9 seconds.
 
-| Character | Id | Personality | Done | Needs approval |
-|---|---|---|---|---|
-| **Default** | `default` | Plain and polite. The one you can leave on in an open-plan office. | "Done! Take a look." | "Hey! I need your OK." |
-| **Drama Llama** | `drama-llama` | Every finished task is an epic movie trailer. | "Against all odds... it is done." | "Commander! Your orders are required!" |
-| **Captain Sarcasm** | `captain-sarcasm` | Deeply unimpressed by everything, including you. | "Oh look, I finished. Shocking." | "Sorry to interrupt your coffee... I need you." |
-| **Khaleh Jan** | `khaleh-jan` | Your loving auntie. Proud of you, worried you haven't eaten. | "Done! Now go eat something." | "Come here a second, my love!" |
-| **Goal Machine** | `goal-machine` | A football commentator who has lost all control. | "GOOOAL! It's done!" | "VAR check! Waiting for your call!" |
-| **Captain Saltbeard** | `captain-saltbeard` | A tipsy pirate who treats every merge like buried treasure. | "Shiver me timbers... it actually worked!" | "Ye must decide, matey, or walk the plank!" |
-| **Master Oom** | `master-oom` | An ancient space mystic who has seen ten thousand builds. | "Balance has returned to the code." | "I sense... hesitation. Decide." |
-| **Dr. Actually** | `dr-actually` | A genius physicist who is never wrong, and makes sure you know it. | "Technically, I finished four seconds ago." | "Statistically, approving this is the rational choice." |
-| **Unit B-33P** | `unit-b33p` | An overly cheerful robot butler with a joy subroutine it cannot turn off. | "Task status: complete. Joy levels rising." | "Error four oh one: approval not found." |
+<p align="center">
+  <img src="docs/images/cast.svg" alt="The nine characters, each with one 'done' line and one 'needs approval' line" width="100%">
+</p>
+
+### Hear them before you install
+
+The [browser player](https://codehaks.github.io/agent-chatter/player/) plays every clip, simulates both
+moments, and shows the exact `/chatter` command for the character you like.
+
+<p align="center">
+  <a href="https://codehaks.github.io/agent-chatter/player/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/player-dark.png">
+      <img src="docs/images/player.png" alt="The Agent Chatter player: character cards on top, then each line in English and Farsi with a play button" width="720">
+    </picture>
+  </a>
+</p>
 
 Every line, with the voice and the direction it was recorded with, is in
 [`profiles/profiles.yaml`](profiles/profiles.yaml).
 
 ## Install
 
-**You need:** [Claude Code](https://docs.claude.com/en/docs/claude-code) and
+**You need:** [Claude Code](https://code.claude.com/docs/en/overview) and
 [PowerShell 7](https://learn.microsoft.com/powershell/scripting/install/installing-powershell) (`pwsh`).
 
 ```powershell
@@ -71,13 +84,14 @@ The installer:
 2. adds the `/chatter` command to `~/.claude/commands/`,
 3. merges two hooks into `~/.claude/settings.json`, after saving a timestamped backup next to it.
 
-It leaves every other setting and hook alone. You can run it again to update: it does not add the hooks
-twice, and it keeps your chosen character unless you pass `-Character` or `-Lang`.
+It leaves every other setting and hook alone. Run it again to update: it does not add the hooks twice,
+and it keeps your chosen character unless you pass `-Character` or `-Lang`.
 
 If no sound plays at the end of your next prompt, open `/hooks` once in Claude Code (it reloads the
 settings) or restart it.
 
-### Audio player
+<details>
+<summary><b>Audio player and platform support</b></summary>
 
 Agent Chatter uses the first player it finds:
 
@@ -88,17 +102,21 @@ Agent Chatter uses the first player it finds:
 | `mpg123`, `mpv` | Linux | Install one with your package manager. |
 | Built-in | Windows | Uses WPF's media player. Nothing to install. |
 
-To pick one yourself: `./install.ps1 -Player mpv` (a command name or a full path), or `-Player none` for
-silence.
-
-### Platform support
+To pick one yourself: `./install.ps1 -Player mpv` (a command name or a full path), or `-Player none`
+for silence.
 
 | Platform | Status |
 |---|---|
-| Windows 11, PowerShell 7 | Tested: install, re-install, switch, uninstall, `ffplay` and the built-in player |
-| macOS, Linux | Should work (the scripts are cross-platform PowerShell); not yet tested. Reports welcome. |
+| Windows 11 | Tested by hand: install, re-install, switch, uninstall, sound through `ffplay` and the built-in player. |
+| macOS, Linux | Install, switch and uninstall pass in CI on every push. Nobody has reported hearing the sound yet: [tell us](https://github.com/codehaks/agent-chatter/issues/new?template=bug-report.yml) if it works for you. |
+
+</details>
 
 ## Use
+
+<p align="center">
+  <img src="docs/images/terminal.svg" alt="Running /chatter random with three characters, then /chatter, which lists the cast with the three marked" width="100%">
+</p>
 
 Inside Claude Code:
 
@@ -124,20 +142,36 @@ Outside Claude Code, the same script works from any terminal:
 pwsh ~/.claude/agent-chatter/chatter.ps1 goal-machine mix
 ```
 
-## Uninstall
+## How it works
 
-```powershell
-./uninstall.ps1 -WhatIf   # see what it will remove
-./uninstall.ps1
+Claude Code runs [hooks](https://code.claude.com/docs/en/hooks): shell commands tied to events in a
+session. Agent Chatter adds two of them.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant CC as Claude Code
+    participant Hook as Hook (async)
+    participant Play as play.ps1
+    participant You as Your speakers
+    CC->>Hook: Stop, or Notification (permission_prompt)
+    Hook->>Play: pwsh play.ps1 -State done (or permission)
+    Note over Hook,CC: async: Claude never waits
+    Play->>Play: read config.json, pick a random clip
+    Play-->>You: start the player in the background, then exit
+    You-->>You: "GOOOAL! It's done!"
 ```
 
-It removes the two hooks (after another backup), the `/chatter` command and `~/.claude/agent-chatter/`.
-Nothing else changes.
+`play.ps1` reads your character and language from `config.json`, picks a random matching clip and
+starts the player hidden in the background. If the previous clip is still playing it stops it first,
+so sounds never pile up, and it catches every error: a missing clip means silence, never a broken
+session. Details, including why the clips are pre-recorded instead of spoken live, are in
+[docs/how-it-works.md](docs/how-it-works.md).
 
 ## Make your own character
 
-A character is a few lines of YAML: a name, a voice and a direction for each moment, and five lines per
-language. Then `python tools/generate.py` records only what is new. The full guide, with tips on
+A character is a few lines of YAML: a name, a voice and a direction for each moment, and five lines
+per language. Then `python tools/generate.py` records only what is new. The full guide, with tips on
 writing lines that sound good, is in [docs/create-a-character.md](docs/create-a-character.md).
 
 ```yaml
@@ -155,38 +189,53 @@ grumpy-wizard:
 Recording needs an API key for a text-to-speech service that offers Google's Gemini voices. Playing
 the clips needs nothing.
 
-## How it works
+## Uninstall
 
-Claude Code runs [hooks](https://docs.claude.com/en/docs/claude-code/hooks): shell commands tied to
-events in a session. Agent Chatter adds two of them. Each one starts `play.ps1`, which reads your
-character and language from `config.json`, picks a random matching clip and starts the player in the
-background. The hook returns in a few milliseconds and is marked `async`, so Claude never waits for the
-sound. Details, including why the clips are pre-recorded instead of spoken live, are in
-[docs/how-it-works.md](docs/how-it-works.md).
+```powershell
+./uninstall.ps1 -WhatIf   # see what it will remove
+./uninstall.ps1
+```
+
+It removes the two hooks (after another backup), the `/chatter` command and `~/.claude/agent-chatter/`.
+Nothing else changes.
 
 ## FAQ
 
-**Can I have Jack Sparrow, Yoda or Sheldon?**
+<details>
+<summary><b>Can I have Jack Sparrow, Yoda or Sheldon?</b></summary>
+
 Not in this repo. Those characters, their catchphrases and the actors' voices belong to their studios
 and actors, and a public project that uses them gets taken down. Captain Saltbeard, Master Oom and
 Dr. Actually are original characters in the same spirit. What you record for yourself, locally, is up
 to you.
+</details>
 
-**Does it slow Claude Code down?**
+<details>
+<summary><b>Does it slow Claude Code down?</b></summary>
+
 No. The hooks run in the background (`async`), and the script returns before the clip starts.
+</details>
 
-**Does it send anything anywhere?**
+<details>
+<summary><b>Does it send anything anywhere?</b></summary>
+
 No. Playing clips is fully offline. Only `tools/generate.py`, which you run yourself to record new
 lines, calls a text-to-speech service.
+</details>
 
-**Can I add more moments, like "a subagent finished"?**
+<details>
+<summary><b>Can I add more moments, like "a subagent finished"?</b></summary>
+
 Not yet: see the roadmap in [CHANGELOG.md](CHANGELOG.md). The scripts are built so a new moment is a
 new state name plus one more hook.
+</details>
 
 ## Contributing
 
-New characters, more languages and macOS/Linux test reports are all welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+New characters, more languages and macOS/Linux reports are all welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md), and use the
+[new character](https://github.com/codehaks/agent-chatter/issues/new?template=new-character.yml)
+issue form to pitch one before you record it.
 
 ## License
 
