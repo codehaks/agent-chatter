@@ -116,8 +116,8 @@ const store = {
 let stars = new Set(store.get("ac-stars", []));
 let current = store.get("ac-profile", Object.keys(CATALOG.profiles)[0]);
 if (!CATALOG.profiles[current]) current = Object.keys(CATALOG.profiles)[0];
-let lang = store.get("ac-lang", "mix");
-if (lang !== "mix" && !LANGS.includes(lang)) lang = "mix";
+let lang = store.get("ac-lang", "en");
+if (lang !== "mix" && !LANGS.includes(lang)) lang = "en";
 
 const audio = new Audio();
 let token = 0;

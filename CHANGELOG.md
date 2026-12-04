@@ -5,21 +5,28 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-### Added
-
-- Random mode: `/chatter random` picks a different character for each sound, from the whole cast or
-  from the ones you name (`/chatter random khaleh-jan goal-machine`). The moment and language stay right.
-- `play.ps1 -DryRun` prints the clip it would play.
-
-### Changed
-
-- New installs default to English instead of mixing languages.
-
 ### Roadmap
 
 - More moments: a subagent finished (`SubagentStop`), Claude has been idle (`idle_prompt`).
 - Tested support for macOS and Linux.
 - More languages.
+
+## [0.2.0] - 2026-12-04
+
+First public release.
+
+### Added
+
+- Random mode: `/chatter random` picks a different character for each sound, from the whole cast or
+  from the ones you name (`/chatter random khaleh-jan goal-machine`). The moment and language stay right.
+- `play.ps1 -DryRun` prints the clip it would play.
+- `tools/build_images.py` draws the README banner, cast card and `/chatter` terminal from the catalog;
+  CI checks they are current.
+
+### Changed
+
+- New installs default to English instead of mixing languages, and so does the browser player.
+- README rewritten for the public launch, with the new images and light and dark player screenshots.
 
 ## [0.1.0] - 2026-11-15
 
